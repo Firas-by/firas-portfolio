@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-paper: #f5f3ec;
+    --text-primary: #121212;
+    --text-muted: #66635c;
+    --card-bg: #eae6dc;
+    --card-border: #ded9cd;
+    --accent: #111111;
+  }
+
+  .dark {
+    --bg-paper: #0e0f12;
+    --text-primary: #f0ede6;
+    --text-muted: #959086;
+    --card-bg: #18191f;
+    --card-border: #262832;
+    --accent: #f0ede6;
+  }
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Film Grain Texture Overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  background-image: url('/grain.png');
+  background-repeat: repeat;
+  opacity: 0.045;
+  z-index: 9999;
+}
+
+/* Background grid / ambient paper pattern */
+.paper-bg {
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.dark .paper-bg {
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+/* 3D Skeuomorphic Folder Mechanics */
+.folder-container {
+  perspective: 1200px;
+}
+
+.folder-tab {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 18px;
+}
+
+.folder-front {
+  transform-origin: bottom center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+.folder-container:hover .folder-front {
+  transform: rotateX(-18deg) translateY(4px);
+  box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.12), 0 10px 12px -5px rgba(0, 0, 0, 0.08);
+}
+
+.folder-sheet-1 {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(0px) rotate(0deg);
+}
+
+.folder-container:hover .folder-sheet-1 {
+  transform: translateY(-28px) rotate(-1.5deg);
+}
+
+.folder-sheet-2 {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(0px) rotate(0deg);
+}
+
+.folder-container:hover .folder-sheet-2 {
+  transform: translateY(-16px) rotate(1.8deg);
+}
+
+/* Curved Timeline Styles */
+.timeline-path {
+  stroke-dasharray: 6 6;
+  animation: dashMove 30s linear infinite;
+}
+
+@keyframes dashMove {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
