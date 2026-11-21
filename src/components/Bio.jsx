@@ -89,7 +89,7 @@ export default function Bio() {
               transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
               transition: 'transform 0.15s ease-out'
             }}
-            className="relative group w-64 h-84 sm:w-72 sm:h-96 rounded-2xl overflow-hidden bg-[#e0ded6] dark:bg-[#1a1b22] border-2 border-black/10 dark:border-white/10 shadow-xl cursor-pointer"
+            className="relative group w-64 h-[22rem] sm:w-72 sm:h-96 rounded-2xl overflow-hidden bg-[#e0ded6] dark:bg-[#1a1b22] border-2 border-black/10 dark:border-white/10 shadow-xl cursor-pointer my-4 md:my-0"
           >
             {/* Real Photographic Portrait with 3D Parallax & Gradient Scrim */}
             <div className="absolute inset-0 select-none overflow-hidden">
