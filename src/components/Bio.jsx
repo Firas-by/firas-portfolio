@@ -91,26 +91,30 @@ export default function Bio() {
             }}
             className="relative group w-64 h-84 sm:w-72 sm:h-96 rounded-2xl overflow-hidden bg-[#e0ded6] dark:bg-[#1a1b22] border-2 border-black/10 dark:border-white/10 shadow-xl cursor-pointer"
           >
-            {/* Visual Avatar Pattern / Kinetic Geometric Core */}
-            <div className="absolute inset-0 bg-gradient-to-br from-neutral-200 via-stone-300 to-neutral-400 dark:from-neutral-800 dark:via-stone-900 dark:to-neutral-950 flex flex-col items-center justify-center p-6 text-center select-none">
+            {/* Real Photographic Portrait with 3D Parallax & Gradient Scrim */}
+            <div className="absolute inset-0 select-none overflow-hidden">
+              <img 
+                src="/firas.jpg" 
+                alt="Firas Ben Yacoub" 
+                className="w-full h-full object-cover object-[center_20%] filter contrast-[1.05] brightness-[0.98] group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
               
-              {/* Central Kinetic Badge */}
-              <div className="w-24 h-24 rounded-full border-2 border-black/20 dark:border-white/20 flex items-center justify-center mb-4 bg-white/40 dark:bg-black/40 backdrop-blur-sm group-hover:scale-110 group-hover:rotate-12 transition-transform duration-500 shadow-inner">
-                <Cpu size={44} className="text-[#111] dark:text-[#f0ede6]" />
-              </div>
-              
-              <span className="font-bold tracking-tight text-xl">FIRAS BEN YACOUB</span>
-              <span className="font-mono text-xs text-[#666] dark:text-[#999] mt-1">Djerba &middot; Tunisia</span>
-              
-              {/* Badges Stack */}
-              <div className="mt-6 flex flex-col gap-2 w-full max-w-[200px]">
-                <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-white/60 dark:bg-black/60 border border-black/10 dark:border-white/10 text-[11px] font-mono shadow-sm">
-                  <ShieldCheck size={13} className="text-emerald-600 dark:text-emerald-400" />
-                  <span>13x Anthropic Verified</span>
-                </div>
-                <div className="flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-white/60 dark:bg-black/60 border border-black/10 dark:border-white/10 text-[11px] font-mono shadow-sm">
-                  <Code2 size={13} className="text-blue-600 dark:text-blue-400" />
-                  <span>Full-Stack & Systems</span>
+              {/* Bottom Gradient Scrim for Legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
+
+              {/* Foreground Floating Metadata */}
+              <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col items-center text-center text-white z-10">
+                <span className="font-black tracking-tight text-xl leading-tight">
+                  FIRAS BEN YACOUB
+                </span>
+                <span className="font-mono text-xs text-white/80 mt-0.5">
+                  Djerba &middot; Tunisia
+                </span>
+                
+                {/* Status Badges */}
+                <div className="mt-3 flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/25 text-[10px] font-mono shadow-sm">
+                  <ShieldCheck size={12} className="text-emerald-400" />
+                  <span>13x Anthropic Verified &middot; SWE</span>
                 </div>
               </div>
             </div>

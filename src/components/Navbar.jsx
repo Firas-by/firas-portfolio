@@ -17,8 +17,11 @@ export default function Navbar({ isDark, setIsDark }) {
       {/* Floating Island Pill Navbar */}
       <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
         <div className="flex items-center gap-3 bg-[#111111] text-[#f5f3ec] dark:bg-[#18191f] dark:text-[#f0ede6] px-5 py-2.5 rounded-full shadow-2xl border border-white/10 backdrop-blur-md transition-all duration-300 hover:scale-[1.02]">
-          <a href="#" className="font-bold text-sm tracking-tight px-1 hover:text-white">
-            Firas
+          <a href="#" className="flex items-center gap-2 font-bold text-sm tracking-tight px-1 hover:text-white group">
+            <div className="w-6 h-6 rounded-full overflow-hidden border border-white/30 shrink-0 shadow-sm">
+              <img src="/avatar.jpg" alt="Firas" className="w-full h-full object-cover" />
+            </div>
+            <span>Firas</span>
           </a>
           
           <div className="h-4 w-[1px] bg-white/20" />
