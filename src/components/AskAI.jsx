@@ -1,17 +1,18 @@
 import React, { useState } from 'react';
-import { MessageSquare, X, Send, Bot, User, Sparkles } from 'lucide-react';
+import { MessageSquare, X, Send, Bot, User, Sparkles, Trophy } from 'lucide-react';
 
 export default function AskAI() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
-      text: "Hello! I'm Firas's AI Copilot. Ask me anything about his technical stack, projects (TuniBill, Sovereign Prime), or PFE internship availability!"
+      text: "Hello! I'm Firas's AI Copilot. Ask me anything about his technical stack, projects (Atlal Hackathon win, TuniBill, Sovereign Prime), or PFE internship availability!"
     }
   ]);
   const [input, setInput] = useState('');
 
   const quickPrompts = [
+    "Atlal Hackathon Win 🏆",
     "What is TuniBill?",
     "Anthropic Certifications?",
     "PFE Internship Details?"
@@ -27,23 +28,27 @@ export default function AskAI() {
 
     // Generate intelligent response based on verified knowledge base
     setTimeout(() => {
-      let reply = "I'm equipped to share details on Firas's engineering background. You can reach him directly at firasbenyacoub@gmail.com!";
+      let reply = "I'm equipped to share verified details on Firas's engineering background. You can reach him directly at firasbenyacoub@gmail.com or via LinkedIn!";
       const q = query.toLowerCase();
 
-      if (q.includes('tunibill') || q.includes('invoicing') || q.includes('elfatoora') || q.includes('teif')) {
+      if (q.includes('atlal') || q.includes('hackathon') || q.includes('winner') || q.includes('heritage') || q.includes('tourath') || q.includes('sidi bouzid')) {
+        reply = "🏆 Atlal won 1st Place at the National Sidi Bouzid Hackathon (Nov 2026)! It's an AI-guided 3D heritage discovery platform for Tunisia's forgotten Roman & Berber archaeological ruins. Stack: Flutter, MapLibre GL for GPS geofencing, Impeller 3D Scene engine with Draco/KTX2-compressed Blender models (<5MB), and a historical RAG companion via Supabase Edge Functions.";
+      } else if (q.includes('tunibill') || q.includes('invoicing') || q.includes('elfatoora') || q.includes('teif')) {
         reply = "TuniBill is Firas's national e-invoicing prototype implementing Tunisia's Elfatoora (TEIF v1.0) standard. It features C14N canonicalization, XML schema validation, and passed 1,000+ automated permutation tests ensuring 100% arithmetic reconciliation on VAT and fiscal stamps with <15ms latency.";
       } else if (q.includes('anthropic') || q.includes('certif') || q.includes('credential') || q.includes('mqm')) {
-        reply = "Firas holds 13 verified Anthropic Academy certifications (October 2026) covering Model Context Protocol (Intro & Advanced), Building with Claude API, Subagents Architecture, and Claude Code in Action. He is also a certified MQM (Multilingual Quality Metric) evaluator with 100% grammar and comprehension ratings.";
-      } else if (q.includes('pfe') || q.includes('intern') || q.includes('availab') || q.includes('hire')) {
-        reply = "Firas is in his final year of Licence Appliquée en Technologies de l'Informatique at ISET Sidi Bouzid and is actively seeking a PFE (End-of-Studies) internship in full-stack web architecture and applied AI systems. He is available for remote or on-site relocation.";
+        reply = "Firas holds 13 verified Anthropic Academy credentials (October 2026) covering Model Context Protocol (Intro & Advanced), Building with Claude API, Subagents Architecture, and Claude Code in Action. He is also a certified MQM (Multilingual Quality Metric) evaluator with 100% grammar and comprehension ratings.";
+      } else if (q.includes('pfe') || q.includes('intern') || q.includes('availab') || q.includes('hire') || q.includes('education')) {
+        reply = "Firas is in his final year of Licence Appliquée en Technologies de l'Informatique at ISET Sidi Bouzid and is actively seeking a PFE (End-of-Studies) internship in full-stack web architecture and applied AI systems. He is open to remote or on-site relocation.";
       } else if (q.includes('sovereign') || q.includes('trading') || q.includes('quant') || q.includes('risk')) {
         reply = "Sovereign Prime is a dual-process algorithmic risk engine: a Python intelligence service communicating over sub-millisecond ZeroMQ TCP IPC with an MQL5 execution layer on MetaTrader 5, fortified with a 50 ms heartbeat fail-safe watchdog and 1% per-trade risk caps.";
+      } else if (q.includes('sahha') || q.includes('bledimenu') || q.includes('webxr') || q.includes('3d') || q.includes('ar')) {
+        reply = "Sahha / BlediMenu is a mobile WebXR concept for interactive 3D restaurant dish previews directly in the mobile browser (<2s load time, Draco-compressed GLTF assets, locked 60 FPS).";
       } else if (q.includes('stack') || q.includes('tech') || q.includes('skill')) {
-        reply = "Firas's core stack includes React, Next.js, TypeScript, Python, Node.js, PostgreSQL, Docker, ZeroMQ, WebGL / Three.js, and Model Context Protocol (MCP).";
+        reply = "Firas's core stack spans: React, Next.js, TypeScript, Flutter, Python, Node.js, PostgreSQL, Docker, ZeroMQ, WebGL / Three.js, MapLibre GL, and Model Context Protocol (MCP).";
       }
 
       setMessages(prev => [...prev, { sender: 'bot', text: reply }]);
-    }, 600);
+    }, 500);
   };
 
   return (
@@ -55,17 +60,17 @@ export default function AskAI() {
           className="flex items-center gap-2 bg-[#111111] text-[#f5f3ec] dark:bg-[#f0ede6] dark:text-[#111111] px-4 py-2.5 rounded-full shadow-2xl border border-white/10 font-mono text-xs font-bold tracking-tight hover:scale-105 transition-all duration-200"
         >
           <Bot size={15} />
-          <span>Ask AI</span>
+          <span>Ask AI Copilot</span>
         </button>
       </div>
 
       {/* Slide-in Chat Drawer */}
       {open && (
-        <div className="fixed bottom-20 right-6 z-50 w-96 max-w-[calc(100vw-3rem)] h-[480px] bg-[#f5f3ec] dark:bg-[#15161c] text-[#121212] dark:text-[#f0ede6] rounded-2xl border border-black/15 dark:border-white/15 shadow-2xl flex flex-col overflow-hidden animate-fadeIn">
+        <div className="fixed bottom-20 right-6 z-50 w-96 max-w-[calc(100vw-3rem)] h-[500px] bg-[#f5f3ec] dark:bg-[#15161c] text-[#121212] dark:text-[#f0ede6] rounded-2xl border border-black/15 dark:border-white/15 shadow-2xl flex flex-col overflow-hidden animate-fadeIn">
           {/* Drawer Header */}
           <div className="p-4 bg-black text-white dark:bg-[#1c1d25] flex justify-between items-center">
             <div className="flex items-center gap-2">
-              <Sparkles size={16} className="text-yellow-400" />
+              <Sparkles size={16} className="text-amber-400" />
               <span className="font-bold text-sm">Firas AI Copilot</span>
             </div>
             <button 
@@ -88,7 +93,7 @@ export default function AskAI() {
                     <Bot size={12} />
                   </div>
                 )}
-                <div className={`p-3 rounded-xl max-w-[80%] leading-relaxed ${
+                <div className={`p-3 rounded-xl max-w-[85%] leading-relaxed ${
                   m.sender === 'user' 
                     ? 'bg-black text-white dark:bg-white dark:text-black font-medium' 
                     : 'bg-[#ece8df] dark:bg-[#20222a] text-[#222] dark:text-[#ddd] border border-black/5 dark:border-white/5'
@@ -117,16 +122,16 @@ export default function AskAI() {
             onSubmit={(e) => { e.preventDefault(); handleSend(); }}
             className="p-3 border-t border-black/10 dark:border-white/10 flex gap-2 bg-[#eae6dc] dark:bg-[#121318]"
           >
-            <input
-              type="text"
-              placeholder="Ask a technical question..."
+            <input 
+              type="text" 
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="flex-1 px-3 py-2 rounded-lg bg-white/80 dark:bg-black/40 text-xs border border-black/10 dark:border-white/10 focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+              placeholder="Ask about projects, stack, or PFE..."
+              className="flex-1 bg-white dark:bg-[#1c1d25] border border-black/10 dark:border-white/10 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white font-sans text-black dark:text-white"
             />
-            <button
+            <button 
               type="submit"
-              className="p-2 rounded-lg bg-black text-white dark:bg-white dark:text-black hover:opacity-90 transition-opacity"
+              className="p-2 rounded-xl bg-black text-white dark:bg-white dark:text-black hover:scale-105 transition-transform"
             >
               <Send size={14} />
             </button>

@@ -1,10 +1,185 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Folder, FileCode, CheckCircle2, ExternalLink, X, Shield, Activity, Box, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Folder, FileCode, CheckCircle2, ExternalLink, X, Trophy, Sparkles, Box, Shield, Layers } from 'lucide-react';
+
+function FolderCard({ project, onOpenModal }) {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [hovered, setHovered] = useState(false);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
+    const y = (e.clientY - rect.top) / rect.height - 0.5; // -0.5 to 0.5
+    setTilt({ x, y });
+  };
+
+  const handleMouseLeave = () => {
+    setHovered(false);
+    setTilt({ x: 0, y: 0 });
+  };
+
+  const isAtlal = project.id === 'atlal';
+
+  return (
+    <div 
+      onClick={() => onOpenModal(project)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: hovered 
+          ? `perspective(1000px) rotateX(${-tilt.y * 10}deg) rotateY(${tilt.x * 10}deg) translateY(-4px)`
+          : 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)',
+        transition: hovered ? 'transform 0.1s ease-out' : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)'
+      }}
+      className={`folder-container group cursor-pointer relative h-[380px] flex flex-col justify-end rounded-2xl select-none ${
+        isAtlal ? 'ring-1 ring-amber-500/30 dark:ring-yellow-400/30 shadow-lg shadow-amber-500/5' : ''
+      }`}
+    >
+      {/* Folder Tab at Top Left */}
+      <div 
+        className={`absolute top-0 left-0 w-44 h-11 ${project.tabColor} folder-tab border-t border-l border-r border-black/10 dark:border-white/10 flex items-center px-4 gap-2 z-0 transition-colors`}
+      >
+        {isAtlal ? (
+          <Trophy size={14} className="text-amber-600 dark:text-yellow-400 shrink-0" />
+        ) : (
+          <Folder size={14} className="text-[#666] dark:text-[#aaa] shrink-0" />
+        )}
+        <span className={`font-mono text-[10px] font-bold uppercase tracking-wider truncate ${
+          isAtlal ? 'text-amber-800 dark:text-yellow-300' : 'text-[#333] dark:text-[#ccc]'
+        }`}>
+          {project.tag}
+        </span>
+      </div>
+
+      {/* Back Folder Body */}
+      <div className={`absolute top-7 inset-x-0 bottom-0 ${project.folderColor} rounded-2xl border border-black/10 dark:border-white/10 z-0 transition-colors`} />
+
+      {/* Document Sheet 2 (Tilted in background) */}
+      <div 
+        style={{
+          transform: hovered
+            ? `translateY(-22px) translateX(${-tilt.x * 14}px) rotate(${2.5 - tilt.x * 3}deg)`
+            : 'translateY(0px) rotate(0deg)',
+          transition: hovered ? 'transform 0.15s ease-out' : 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)'
+        }}
+        className="absolute top-10 inset-x-4 h-60 bg-white dark:bg-[#1a1c24] rounded-xl shadow-sm border border-black/10 dark:border-white/10 p-4 z-10 pointer-events-none"
+      >
+        <div className="flex justify-between items-center pb-2 border-b border-black/5 dark:border-white/5 font-mono text-[9px] text-[#888]">
+          <span className="flex items-center gap-1">
+            <Layers size={10} />
+            <span>ARCH_SPEC // 02</span>
+          </span>
+          <span className="font-semibold">{project.title}</span>
+        </div>
+        <div className="mt-3 space-y-2">
+          <div className="h-1.5 bg-black/10 dark:bg-white/10 rounded w-4/5" />
+          <div className="h-1.5 bg-black/10 dark:bg-white/10 rounded w-full" />
+          <div className="h-1.5 bg-black/10 dark:bg-white/10 rounded w-2/3" />
+          <div className="h-1.5 bg-black/10 dark:bg-white/10 rounded w-5/6" />
+        </div>
+      </div>
+
+      {/* Document Sheet 1 (Main interactive preview paper) */}
+      <div 
+        style={{
+          transform: hovered
+            ? `translateY(-38px) translateX(${tilt.x * 16}px) rotate(${-2 + tilt.x * 4}deg)`
+            : 'translateY(0px) rotate(0deg)',
+          transition: hovered ? 'transform 0.12s ease-out' : 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)'
+        }}
+        className="absolute top-14 inset-x-3 h-60 bg-[#faf8f4] dark:bg-[#1c1e28] rounded-xl shadow-md border border-black/10 dark:border-white/10 p-5 z-20 pointer-events-none flex flex-col justify-between"
+      >
+        <div>
+          <div className="flex justify-between items-center pb-2 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
+            <span className="font-black text-[#111] dark:text-[#f0ede6] flex items-center gap-1.5">
+              {isAtlal && <Sparkles size={12} className="text-amber-500 fill-amber-500" />}
+              {project.title}
+            </span>
+            <span className={`font-semibold flex items-center gap-1 ${
+              isAtlal ? 'text-amber-600 dark:text-yellow-400 font-bold' : 'text-emerald-700 dark:text-emerald-400'
+            }`}>
+              &bull; {isAtlal ? '1st Place' : 'Verified'}
+            </span>
+          </div>
+          <p className="mt-2.5 text-xs font-medium text-[#444] dark:text-[#bbb] line-clamp-3 leading-relaxed">
+            {project.description}
+          </p>
+        </div>
+        <div className="font-mono text-[9px] text-[#777] dark:text-[#aaa] truncate pt-2 border-t border-black/5 dark:border-white/5 flex items-center gap-1">
+          <CheckCircle2 size={10} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <span dangerouslySetInnerHTML={{ __html: project.metrics }} />
+        </div>
+      </div>
+
+      {/* Front Folder Flap (Physically opens forward in 3D perspective) */}
+      <div 
+        style={{
+          transformOrigin: 'bottom center',
+          transform: hovered 
+            ? `rotateX(${-20 + tilt.y * 8}deg) translateY(${6 - tilt.y * 4}px)`
+            : 'rotateX(0deg) translateY(0px)',
+          transition: hovered ? 'transform 0.15s ease-out' : 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)'
+        }}
+        className={`relative z-30 ${project.frontColor} rounded-2xl p-6 border-t border-l border-r border-black/10 dark:border-white/10 flex flex-col justify-between min-h-[175px] shadow-lg`}
+      >
+        <div>
+          <div className="flex justify-between items-start gap-2 mb-2">
+            <div>
+              {isAtlal && (
+                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 font-mono text-[9px] font-bold text-amber-800 dark:text-yellow-300 mb-1.5">
+                  <Trophy size={10} />
+                  <span>1ST PLACE WINNER</span>
+                </div>
+              )}
+              <h3 className="text-2xl font-black tracking-tight text-[#111] dark:text-[#f0ede6] leading-none">
+                {project.title}
+              </h3>
+            </div>
+            <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform ${
+              isAtlal 
+                ? 'bg-amber-600 text-white dark:bg-yellow-400 dark:text-black shadow-md shadow-amber-500/20'
+                : 'bg-black text-white dark:bg-white dark:text-black'
+            }`}>
+              <ArrowUpRight size={16} />
+            </div>
+          </div>
+          <span className="text-xs font-mono text-[#666] dark:text-[#999] block line-clamp-1 mt-1">
+            {project.subtitle}
+          </span>
+        </div>
+
+        <div className="pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] font-mono">
+          <span className="text-[#888] truncate max-w-[150px]">{project.category}</span>
+          <span className={`font-bold underline ${
+            isAtlal ? 'text-amber-700 dark:text-yellow-400' : 'text-[#111] dark:text-[#f0ede6]'
+          }`}>
+            Explore &rarr;
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function ProjectFolders() {
   const [activeModal, setActiveModal] = useState(null);
 
   const projects = [
+    {
+      id: 'atlal',
+      title: 'Atlal (أطلال)',
+      category: 'Mobile 3D & AI Heritage',
+      subtitle: 'Gamified 3D Monument Viewer & RAG Historical Companion',
+      tag: '🏆 Hackathon Winner',
+      metrics: '1st Place Sidi Bouzid &middot; Impeller 3D Engine &middot; Draco/KTX2 &lt;5MB &middot; MapLibre GL',
+      description: '1st Place Hackathon-winning platform reviving Tunisia\'s overlooked archaeological heritage. Combines real-time MapLibre GL geofencing with high-fidelity Impeller 3D monument rendering (<5MB compressed Draco/KTX2 Blender pipeline) and historical RAG exploration served via Supabase Edge Functions.',
+      tech: ['Flutter', 'MapLibre GL', 'Blender / 3D', 'Draco / KTX2', 'RAG / Vector', 'Supabase'],
+      folderColor: 'bg-[#ede5d5] dark:bg-[#23201d]',
+      tabColor: 'bg-[#e2d6bf] dark:bg-[#2c261e]',
+      frontColor: 'bg-[#f5ede0] dark:bg-[#2f281e]',
+      link: 'https://github.com/firasby',
+      demo: null
+    },
     {
       id: 'tunibill',
       title: 'TuniBill',
@@ -78,14 +253,19 @@ export default function ProjectFolders() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#66635c] dark:text-[#959086] block mb-2">
-              Portfolio & Proof of Work
-            </span>
+            <div className="flex items-center gap-2 mb-2">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#66635c] dark:text-[#959086]">
+                Portfolio & Proof of Work
+              </span>
+              <span className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[10px] font-mono font-bold text-amber-800 dark:text-yellow-300">
+                🏆 Hackathon Winner
+              </span>
+            </div>
             <h2 className="text-4xl sm:text-5xl font-black tracking-tight uppercase text-[#111111] dark:text-[#f0ede6]">
               Featured Projects.
             </h2>
             <p className="mt-3 text-base text-[#666] dark:text-[#999] max-w-xl">
-              Independent engineering systems and applied client architectures. Hover or click a folder to explore technical specifications.
+              From our 1st-place winning 3D heritage platform to deterministic national e-invoicing pipelines and algorithmic quant systems. Hover or click a folder to inspect specs.
             </p>
           </div>
 
@@ -100,77 +280,20 @@ export default function ProjectFolders() {
           </a>
         </div>
 
-        {/* 3D Skeuomorphic Folders Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {projects.map(p => (
-            <div 
-              key={p.id}
-              onClick={() => setActiveModal(p)}
-              className="folder-container group cursor-pointer relative h-[360px] flex flex-col justify-end"
-            >
-              {/* Back Folder Tab */}
-              <div className={`absolute top-0 left-0 w-36 h-10 ${p.tabColor} folder-tab border-t border-l border-r border-black/10 dark:border-white/10 flex items-center px-4 gap-2 z-0`}>
-                <Folder size={14} className="text-[#666] dark:text-[#aaa]" />
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider truncate text-[#333] dark:text-[#ccc]">
-                  {p.tag}
-                </span>
-              </div>
+        {/* 3D Skeuomorphic Folders Grid (5 Projects: Top 2 Flagships, Bottom 3 Innovations) */}
+        <div className="space-y-8">
+          {/* Top Flagship Row: Atlal (1st Place Hackathon) & TuniBill (National Standard) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <FolderCard project={projects[0]} onOpenModal={setActiveModal} />
+            <FolderCard project={projects[1]} onOpenModal={setActiveModal} />
+          </div>
 
-              {/* Back Folder Body */}
-              <div className={`absolute top-6 inset-x-0 bottom-0 ${p.folderColor} rounded-2xl border border-black/10 dark:border-white/10 z-0`} />
-
-              {/* Document Sheet 2 (Tilted in background) */}
-              <div className="folder-sheet-2 absolute top-10 inset-x-4 h-56 bg-white dark:bg-[#1a1c24] rounded-xl shadow-sm border border-black/10 dark:border-white/10 p-4 z-10 pointer-events-none">
-                <div className="flex justify-between items-center pb-2 border-b border-black/5 dark:border-white/5 font-mono text-[9px] text-[#888]">
-                  <span>SPEC_DOC_02</span>
-                  <span>{p.title}</span>
-                </div>
-                <div className="mt-3 space-y-1.5">
-                  <div className="h-1.5 bg-black/10 dark:bg-white/10 rounded w-4/5" />
-                  <div className="h-1.5 bg-black/10 dark:bg-white/10 rounded w-full" />
-                  <div className="h-1.5 bg-black/10 dark:bg-white/10 rounded w-2/3" />
-                </div>
-              </div>
-
-              {/* Document Sheet 1 (Main interactive preview paper) */}
-              <div className="folder-sheet-1 absolute top-14 inset-x-3 h-56 bg-[#faf8f4] dark:bg-[#1c1e28] rounded-xl shadow-md border border-black/10 dark:border-white/10 p-5 z-20 pointer-events-none flex flex-col justify-between">
-                <div>
-                  <div className="flex justify-between items-center pb-2 border-b border-black/10 dark:border-white/10 font-mono text-[10px] text-[#555] dark:text-[#aaa]">
-                    <span className="font-bold">{p.title}</span>
-                    <span className="text-emerald-700 dark:text-emerald-400 font-semibold">&bull; Active</span>
-                  </div>
-                  <p className="mt-3 text-xs font-medium text-[#444] dark:text-[#bbb] line-clamp-3 leading-relaxed">
-                    {p.description}
-                  </p>
-                </div>
-                <div className="font-mono text-[9px] text-[#777] dark:text-[#999] truncate pt-2 border-t border-black/5 dark:border-white/5">
-                  {p.metrics}
-                </div>
-              </div>
-
-              {/* Front Folder Flap (Physically opens forward on hover) */}
-              <div className={`folder-front relative z-30 ${p.frontColor} rounded-2xl p-6 border-t border-l border-r border-black/10 dark:border-white/10 flex flex-col justify-between min-h-[170px]`}>
-                <div>
-                  <div className="flex justify-between items-start gap-2 mb-2">
-                    <h3 className="text-2xl font-black tracking-tight text-[#111] dark:text-[#f0ede6]">
-                      {p.title}
-                    </h3>
-                    <div className="w-8 h-8 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                      <ArrowUpRight size={16} />
-                    </div>
-                  </div>
-                  <span className="text-xs font-mono text-[#666] dark:text-[#999] block line-clamp-1">
-                    {p.subtitle}
-                  </span>
-                </div>
-
-                <div className="pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-[#888]">{p.category}</span>
-                  <span className="font-bold underline">Inspect &rarr;</span>
-                </div>
-              </div>
-            </div>
-          ))}
+          {/* Bottom Row: Sovereign Prime, Sahha/BlediMenu, Client Web Apps */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <FolderCard project={projects[2]} onOpenModal={setActiveModal} />
+            <FolderCard project={projects[3]} onOpenModal={setActiveModal} />
+            <FolderCard project={projects[4]} onOpenModal={setActiveModal} />
+          </div>
         </div>
 
       </div>
@@ -189,7 +312,11 @@ export default function ProjectFolders() {
             <div className="flex items-center gap-2 font-mono text-xs text-[#888] mb-2 uppercase tracking-wider">
               <span>{activeModal.category}</span>
               <span>&middot;</span>
-              <span className="text-emerald-700 dark:text-emerald-400 font-bold">{activeModal.tag}</span>
+              <span className={`font-bold ${
+                activeModal.id === 'atlal' ? 'text-amber-600 dark:text-yellow-400' : 'text-emerald-700 dark:text-emerald-400'
+              }`}>
+                {activeModal.tag}
+              </span>
             </div>
 
             <h3 className="text-3xl md:text-4xl font-black tracking-tight mb-2">
@@ -199,9 +326,13 @@ export default function ProjectFolders() {
               {activeModal.subtitle}
             </p>
 
-            <div className="p-4 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 font-mono text-xs leading-relaxed mb-6">
+            <div className={`p-4 rounded-xl border font-mono text-xs leading-relaxed mb-6 ${
+              activeModal.id === 'atlal'
+                ? 'bg-amber-500/10 border-amber-500/20 text-[#222] dark:text-[#ddd]'
+                : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10'
+            }`}>
               <span className="font-bold block text-black dark:text-white mb-1">Architectural Verification Metric:</span>
-              {activeModal.metrics}
+              <span dangerouslySetInnerHTML={{ __html: activeModal.metrics }} />
             </div>
 
             <p className="text-base leading-relaxed text-[#333] dark:text-[#ccc] mb-6">
