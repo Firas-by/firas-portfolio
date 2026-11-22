@@ -15,7 +15,7 @@ export default function Footer() {
           <div className="md:col-span-5 space-y-3">
             <h3 className="text-3xl font-black tracking-tight">Firas Ben Yacoub</h3>
             <p className="text-xs font-mono text-[#888] max-w-sm leading-relaxed">
-              Full-Stack Software Engineer specializing in applied AI architectures, deterministic compliance systems, and performance-critical web applications.
+              Applied AI &amp; Automation Developer specializing in prompt engineering pipelines, high-performance web applications, and algorithmic trading systems.
             </p>
           </div>
 

@@ -19,19 +19,16 @@ export default function Hero() {
         className="absolute inset-0 pointer-events-none select-none opacity-[0.06] dark:opacity-[0.08] font-mono text-xs md:text-sm leading-relaxed p-6 overflow-hidden flex flex-wrap gap-x-12 gap-y-6"
       >
         <pre className="whitespace-pre">
-{`const engineer = {
+{`const developer = {
   name: "Firas Ben Yacoub",
-  role: "Full-Stack Software Engineer",
-  hackathon: "Winner — Atlal Heritage Platform (1st Place)",
-  credentials: [
-    "Anthropic Academy (13 Verified Credentials)",
-    "ISAAC / Centific Certified MQM Evaluator (100% Alignment)"
-  ],
-  flagships: {
-    atlal: "AI Heritage 3D Companion (Flutter & MapLibre & RAG)",
+  role: "Applied AI & Automation Developer",
+  internship: "Olumya Technologie (Web & AI Intern)",
+  freelance: "Client Web Apps (Lamset Anaga, Atelier Rana)",
+  systems: {
+    traidify: "Dual-Process Python/MQL5 Risk Watchdog (<0.1ms IPC)",
+    ai_pipelines: "2,000+ LLM Reasoning Audits & Custom MCP Tooling",
     tunibill: "National Elfatoora E-Invoicing Engine (C14N/TEIF)",
-    sovereign_prime: "Dual-Process Python/MQL5 Risk Watchdog (<0.1ms IPC)",
-    sahha: "Draco-Compressed WebXR AR Menu Prototype (60 FPS)"
+    atlal: "1st Place Sidi Bouzid Hackathon (Flutter & MapLibre)"
   }
 };`}
         </pre>
@@ -52,7 +49,7 @@ export async function verifyAuditPayload(site) {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span className="font-semibold text-black dark:text-white">Available for PFE & SWE Roles</span>
+          <span className="font-semibold text-black dark:text-white">Available for PFE &amp; Applied AI Roles</span>
         </div>
         <span className="hidden sm:inline">Djerba &middot; Medenine &middot; Tunis &middot; Remote</span>
       </div>
@@ -68,7 +65,7 @@ export async function verifyAuditPayload(site) {
             <div className="flex items-baseline">
               <span className="text-[#888] font-normal mr-2">&lt;</span>
               <DecryptedText 
-                text="SOFTWARE" 
+                text="APPLIED AI" 
                 speed={35}
                 maxIterations={12}
                 className="tracking-tighter" 
@@ -77,7 +74,7 @@ export async function verifyAuditPayload(site) {
             </div>
             <div className="flex items-baseline">
               <DecryptedText 
-                text="ENGINEER" 
+                text="DEVELOPER" 
                 speed={40}
                 maxIterations={14}
                 className="tracking-tighter" 
@@ -113,13 +110,13 @@ export async function verifyAuditPayload(site) {
         >
           <span className="px-3 py-1 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold flex items-center gap-1.5 shadow-sm">
             <Sparkles size={12} className="text-yellow-400" />
-            Hackathon Winner (Atlal)
+            Prompt Engineering &amp; AI Pipelines
           </span>
           <span className="px-3 py-1 rounded-full bg-[#dfdbd1] dark:bg-[#20222a] border border-black/5 dark:border-white/5 font-medium">
-            13x Anthropic Certified
+            Freelance &amp; Workflow Automations
           </span>
           <span className="px-3 py-1 rounded-full bg-[#dfdbd1] dark:bg-[#20222a] border border-black/5 dark:border-white/5 font-medium">
-            Next.js &middot; WebGL &middot; Python &middot; MQL5
+            Python &middot; Next.js &middot; MQL5 &middot; MCP
           </span>
         </motion.div>
       </div>
@@ -134,7 +131,7 @@ export async function verifyAuditPayload(site) {
         <div className="hero-focus text-[#111111] dark:text-[#f0ede6]">
           <span className="terminal-text" data-running="true">
             <span aria-hidden="true">{'{{\u00a0'}</span>
-            <span>/AI &amp; FULL-STACK DEVELOPMENT</span>
+            <span>/AI PIPELINES &amp; AUTOMATION</span>
             <span className="terminal-caret" aria-hidden="true" />
             <span aria-hidden="true">{'\u00a0}}'}</span>
           </span>

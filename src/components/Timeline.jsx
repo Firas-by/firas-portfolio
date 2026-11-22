@@ -8,53 +8,53 @@ export default function Timeline() {
   const milestones = [
     {
       stepClass: 'journey-step-1 journey-now',
-      badge: 'Hackathon Winner',
+      badge: 'Internship',
+      period: '2024 – 2025',
+      title: 'Web & AI Development',
+      subtitle: 'Intern',
+      place: 'Olumya Technologie',
+      placeSub: 'Internal Automation & Web Tools',
+      description: 'Contributed to internal web platforms and automated data workflows. Engineered script pipelines to eliminate repetitive operational tasks and integrated LLM API endpoints.'
+    },
+    {
+      stepClass: 'journey-step-2',
+      badge: 'Ongoing',
+      period: '2023 – Present',
+      title: 'Freelance Web &',
+      subtitle: 'Automation Developer',
+      place: 'Independent Clients',
+      placeSub: 'Lamset Anaga & Atelier Rana',
+      description: 'Engineered production web applications for boutique and luxury clients. Built custom responsive catalogs, fluid scroll interactions, and optimized mobile asset delivery.'
+    },
+    {
+      stepClass: 'journey-step-3',
+      badge: 'Contractor',
+      period: '06/2023 – Present',
+      title: 'AI Code & Reasoning',
+      subtitle: 'Evaluator',
+      place: 'OneForma by Centific',
+      placeSub: 'Remote',
+      description: 'Audited and benchmarked 2,000+ LLM reasoning chains and multi-turn code generations across Python and JavaScript against strict quality and comprehension standards.'
+    },
+    {
+      stepClass: 'journey-step-4',
+      badge: 'Hackathon',
       period: 'November 2026',
       title: '1st Place Winner',
       subtitle: 'Project Atlal (Tourath)',
       place: 'National Hackathon',
       placeSub: 'Sidi Bouzid',
-      description: "AI-guided 3D heritage discovery platform for Tunisia's forgotten Roman & Berber ruins, built in Flutter with MapLibre GL, Blender, and Supabase RAG."
+      description: 'Won 1st place building an AI-guided 3D monument viewer and RAG historical exploration companion for Tunisia\'s archaeological sites with Flutter and MapLibre GL.'
     },
     {
-      stepClass: 'journey-step-2',
-      badge: 'Contractor Role',
-      period: '06/2023 – Present',
-      title: 'AI Data & Code',
-      subtitle: 'Evaluation Contractor',
-      place: 'OneForma by Centific',
-      placeSub: 'Remote',
-      description: 'Audited and annotated 2,000+ LLM-generated code samples (Python, JavaScript) and multi-turn reasoning chains against rigorous guidelines with 98%+ consistency.'
-    },
-    {
-      stepClass: 'journey-step-3',
-      badge: 'Client Delivery',
-      period: '01/2023 – Present',
-      title: 'Freelance Full-Stack',
-      subtitle: 'Web Engineer',
-      place: 'Lamset Anaga & Atelier Rana',
-      placeSub: 'Independent Clients',
-      description: 'Engineered production web applications for luxury and artisan brands with locked 60 FPS scroll performance and <1.2 MB mobile WebGL asset budgets.'
-    },
-    {
-      stepClass: 'journey-step-4',
-      badge: 'Academic Capstone',
-      period: '2023 – Expected 06/2026',
+      stepClass: 'journey-step-5',
+      badge: 'PFE Candidate',
+      period: '2023 – 2026',
       title: 'Licence Appliquée en',
       subtitle: "Technologies de l'Info",
       place: 'ISET Sidi Bouzid',
       placeSub: 'Tunisia',
-      description: 'Final-Year Capstone Project (PFE) candidate focusing on full-stack web architecture, deterministic compliance pipelines, and applied AI systems.'
-    },
-    {
-      stepClass: 'journey-step-5',
-      badge: 'Verified Credentials',
-      period: 'October 2026',
-      title: '13x Anthropic Academy',
-      subtitle: '& MQM Evaluator',
-      place: 'Anthropic Academy',
-      placeSub: '& Centific / ISAAC',
-      description: 'Certified in Model Context Protocol (Intro & Advanced), Claude API, Subagents Architecture, Claude Code in Action, and 100% MQM benchmark alignment.'
+      description: 'Final-year capstone student focusing on applied AI systems, deterministic web architecture, and workflow automations. Seeking End-of-Studies (PFE) internship.'
     }
   ];
 

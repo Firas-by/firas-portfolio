@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Folder, FileCode, CheckCircle2, ExternalLink, X, Trophy, Sparkles, Box, Shield, Layers } from 'lucide-react';
+import { ArrowUpRight, Folder, FileCode, CheckCircle2, ExternalLink, X, Sparkles, Layers } from 'lucide-react';
 
 function FolderCard({ project, onOpenModal }) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -17,8 +17,6 @@ function FolderCard({ project, onOpenModal }) {
     setTilt({ x: 0, y: 0 });
   };
 
-  const isAtlal = project.id === 'atlal';
-
   return (
     <div 
       onClick={() => onOpenModal(project)}
@@ -31,22 +29,14 @@ function FolderCard({ project, onOpenModal }) {
           : 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)',
         transition: hovered ? 'transform 0.1s ease-out' : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)'
       }}
-      className={`folder-container group cursor-pointer relative h-[380px] flex flex-col justify-end rounded-2xl select-none ${
-        isAtlal ? 'ring-1 ring-amber-500/30 dark:ring-yellow-400/30 shadow-lg shadow-amber-500/5' : ''
-      }`}
+      className="folder-container group cursor-pointer relative h-[380px] flex flex-col justify-end rounded-2xl select-none"
     >
       {/* Folder Tab at Top Left */}
       <div 
-        className={`absolute top-0 left-0 w-44 h-11 ${project.tabColor} folder-tab border-t border-l border-r border-black/10 dark:border-white/10 flex items-center px-4 gap-2 z-0 transition-colors`}
+        className={`absolute top-0 left-0 w-48 h-11 ${project.tabColor} folder-tab border-t border-l border-r border-black/10 dark:border-white/10 flex items-center px-4 gap-2 z-0 transition-colors`}
       >
-        {isAtlal ? (
-          <Trophy size={14} className="text-amber-600 dark:text-yellow-400 shrink-0" />
-        ) : (
-          <Folder size={14} className="text-[#666] dark:text-[#aaa] shrink-0" />
-        )}
-        <span className={`font-mono text-[10px] font-bold uppercase tracking-wider truncate ${
-          isAtlal ? 'text-amber-800 dark:text-yellow-300' : 'text-[#333] dark:text-[#ccc]'
-        }`}>
+        <Folder size={14} className="text-[#666] dark:text-[#aaa] shrink-0" />
+        <span className="font-mono text-[10px] font-bold uppercase tracking-wider truncate text-[#333] dark:text-[#ccc]">
           {project.tag}
         </span>
       </div>
@@ -67,7 +57,7 @@ function FolderCard({ project, onOpenModal }) {
         <div className="flex justify-between items-center pb-2 border-b border-black/5 dark:border-white/5 font-mono text-[9px] text-[#888]">
           <span className="flex items-center gap-1">
             <Layers size={10} />
-            <span>ARCH_SPEC // 02</span>
+            <span>SPEC_DOC // 02</span>
           </span>
           <span className="font-semibold">{project.title}</span>
         </div>
@@ -92,13 +82,10 @@ function FolderCard({ project, onOpenModal }) {
         <div>
           <div className="flex justify-between items-center pb-2 border-b border-black/10 dark:border-white/10 font-mono text-[10px]">
             <span className="font-black text-[#111] dark:text-[#f0ede6] flex items-center gap-1.5">
-              {isAtlal && <Sparkles size={12} className="text-amber-500 fill-amber-500" />}
               {project.title}
             </span>
-            <span className={`font-semibold flex items-center gap-1 ${
-              isAtlal ? 'text-amber-600 dark:text-yellow-400 font-bold' : 'text-emerald-700 dark:text-emerald-400'
-            }`}>
-              &bull; {isAtlal ? '1st Place' : 'Verified'}
+            <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+              &bull; Verified System
             </span>
           </div>
           <p className="mt-2.5 text-xs font-medium text-[#444] dark:text-[#bbb] line-clamp-3 leading-relaxed">
@@ -125,21 +112,14 @@ function FolderCard({ project, onOpenModal }) {
         <div>
           <div className="flex justify-between items-start gap-2 mb-2">
             <div>
-              {isAtlal && (
-                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 font-mono text-[9px] font-bold text-amber-800 dark:text-yellow-300 mb-1.5">
-                  <Trophy size={10} />
-                  <span>1ST PLACE WINNER</span>
-                </div>
-              )}
+              <span className="font-mono text-[10px] text-[#777] dark:text-[#aaa] uppercase tracking-wider block mb-1">
+                {project.category}
+              </span>
               <h3 className="text-2xl font-black tracking-tight text-[#111] dark:text-[#f0ede6] leading-none">
                 {project.title}
               </h3>
             </div>
-            <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform ${
-              isAtlal 
-                ? 'bg-amber-600 text-white dark:bg-yellow-400 dark:text-black shadow-md shadow-amber-500/20'
-                : 'bg-black text-white dark:bg-white dark:text-black'
-            }`}>
+            <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform bg-black text-white dark:bg-white dark:text-black">
               <ArrowUpRight size={16} />
             </div>
           </div>
@@ -149,11 +129,9 @@ function FolderCard({ project, onOpenModal }) {
         </div>
 
         <div className="pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] font-mono">
-          <span className="text-[#888] truncate max-w-[150px]">{project.category}</span>
-          <span className={`font-bold underline ${
-            isAtlal ? 'text-amber-700 dark:text-yellow-400' : 'text-[#111] dark:text-[#f0ede6]'
-          }`}>
-            Explore &rarr;
+          <span className="text-[#888] truncate max-w-[150px]">{project.tag}</span>
+          <span className="font-bold underline text-[#111] dark:text-[#f0ede6]">
+            Inspect Spec &rarr;
           </span>
         </div>
       </div>
@@ -166,17 +144,47 @@ export default function ProjectFolders() {
 
   const projects = [
     {
-      id: 'atlal',
-      title: 'Atlal (أطلال)',
-      category: 'Mobile 3D & AI Heritage',
-      subtitle: 'Gamified 3D Monument Viewer & RAG Historical Companion',
-      tag: '🏆 Hackathon Winner',
-      metrics: '1st Place Sidi Bouzid &middot; Impeller 3D Engine &middot; Draco/KTX2 &lt;5MB &middot; MapLibre GL',
-      description: '1st Place Hackathon-winning platform reviving Tunisia\'s overlooked archaeological heritage. Combines real-time MapLibre GL geofencing with high-fidelity Impeller 3D monument rendering (<5MB compressed Draco/KTX2 Blender pipeline) and historical RAG exploration served via Supabase Edge Functions.',
-      tech: ['Flutter', 'MapLibre GL', 'Blender / 3D', 'Draco / KTX2', 'RAG / Vector', 'Supabase'],
-      folderColor: 'bg-[#ede5d5] dark:bg-[#23201d]',
-      tabColor: 'bg-[#e2d6bf] dark:bg-[#2c261e]',
-      frontColor: 'bg-[#f5ede0] dark:bg-[#2f281e]',
+      id: 'traidify',
+      title: 'TrAIdify / Sovereign',
+      category: 'Algorithmic Trading & Risk Control',
+      subtitle: 'Dual-Process Python & MQL5 Execution System',
+      tag: 'Quant Risk Engine',
+      metrics: 'ZeroMQ TCP IPC &middot; Hard 1% Loss Cap &middot; 50ms Watchdog &middot; MetaTrader 5',
+      description: 'Personal quantitative trading platform engineered for gold (XAUUSD). Decouples computational strategy analysis (Python brain) from rapid execution (MQL5 on MetaTrader 5) via sub-millisecond ZeroMQ TCP IPC. Features an automated daily drawdown circuit breaker, strict 1% risk position sizing, and Monte Carlo trade verification.',
+      tech: ['Python', 'MQL5', 'MetaTrader 5', 'ZeroMQ', 'Statistical Modeling', 'Risk Controls'],
+      folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
+      tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
+      frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
+      link: 'https://github.com/firasby',
+      demo: null
+    },
+    {
+      id: 'ai-pipelines',
+      title: 'AI Pipelines & Automations',
+      category: 'Applied AI & Prompt Engineering',
+      subtitle: 'Agentic Workflows, MCP Tooling & Reasoning Auditing',
+      tag: 'Applied AI Workflows',
+      metrics: '2,000+ Reasoning Audits &middot; Model Context Protocol &middot; Stealth Scrapers',
+      description: 'Production prompt engineering and agentic automation pipelines. Built custom multi-source research agents using MCP servers, audited 2,000+ multi-turn code reasoning samples with 98%+ guideline consistency, and automated end-to-end data workflows without expensive third-party APIs.',
+      tech: ['Prompt Engineering', 'MCP Protocol', 'Claude API', 'Python', 'Agentic Automation'],
+      folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
+      tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
+      frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
+      link: 'https://github.com/firasby',
+      demo: null
+    },
+    {
+      id: 'freelance-web',
+      title: 'Client Web Apps',
+      category: 'Freelance Production Delivery',
+      subtitle: 'Lamset Anaga & Atelier Rana E-Commerce Platforms',
+      tag: 'Freelance Production',
+      metrics: 'Locked 60 FPS &middot; &lt;1.2 MB Asset Budget &middot; Solo Production Delivery',
+      description: 'Production web applications engineered and shipped for independent luxury and artisan clients. Shipped custom responsive product catalogs, optimized WebGL shaders, fluid scroll-driven animations, and lightweight mobile-first architectures.',
+      tech: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion', 'WebGL / Three.js'],
+      folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
+      tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
+      frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
       link: 'https://github.com/firasby',
       demo: null
     },
@@ -185,7 +193,7 @@ export default function ProjectFolders() {
       title: 'TuniBill',
       category: 'Compliance & Distributed Systems',
       subtitle: 'Tunisian Elfatoora (TEIF v1.0) Standard Engine',
-      tag: 'Applied Flagship',
+      tag: 'Compliance Engine',
       metrics: '1,000+ Permutations &middot; 100% Hash Invariant &middot; &lt;15ms Latency',
       description: 'National electronic invoicing prototype enforcing XML schema validation, canonicalization (C14N), arithmetic reconciliation on VAT and fiscal stamps, and deterministic SHA-256 hash output under high load.',
       tech: ['React', 'TypeScript', 'Node.js', 'C14N XML', 'SHA-256', 'Tailwind'],
@@ -196,44 +204,14 @@ export default function ProjectFolders() {
       demo: null
     },
     {
-      id: 'sovereign-prime',
-      title: 'Sovereign Prime',
-      category: 'Algorithmic Trading & Risk Control',
-      subtitle: 'Dual-Process Python & MQL5 Execution Platform',
-      tag: 'Quant Engine',
-      metrics: '50ms Heartbeat Watchdog &middot; 70%+ Monte Carlo Gate &middot; &lt;0.1ms IPC',
-      description: 'Autonomous prop firm risk engine architected as a Python brain communicating over low-latency ZeroMQ TCP IPC with MetaTrader 5. Enforces hard 1% per-trade loss caps, automated daily drawdown circuit breakers, and forensic defect isolation.',
-      tech: ['Python', 'MQL5', 'MetaTrader 5', 'ZeroMQ', 'Statistical Analysis'],
-      folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
-      tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
-      frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
-      link: 'https://github.com/firasby',
-      demo: null
-    },
-    {
-      id: 'sahha',
-      title: 'Sahha / BlediMenu',
-      category: 'WebXR & 3D Interactive Design',
-      subtitle: 'QR-Triggered Augmented Reality Restaurant Experience',
-      tag: 'Interactive WebXR',
-      metrics: 'Locked 60 FPS &middot; &lt;2s Load Time &middot; Draco GLTF Compression',
-      description: 'Mobile WebXR prototype allowing restaurant diners to preview interactive 3D dishes before ordering directly in the mobile browser. Features Draco-compressed GLTF assets to respect low-bandwidth mobile 4G constraints.',
-      tech: ['WebGL', 'Three.js', 'WebXR', 'Next.js', 'Draco Compression'],
-      folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
-      tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
-      frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
-      link: 'https://github.com/firasby',
-      demo: null
-    },
-    {
-      id: 'freelance-web',
-      title: 'Client Web Apps',
-      category: 'Full-Stack Production Delivery',
-      subtitle: 'Lamset Anaga & Atelier Rana E-Commerce Platforms',
-      tag: 'Client Production',
-      metrics: 'Locked 60 FPS &middot; &lt;1.2 MB Asset Budget &middot; Solo Delivery',
-      description: 'Production web applications engineered and shipped for independent regional luxury and artisan brands. Built custom scroll-driven animation choreographies, responsive catalogs, and optimized asset delivery for mobile devices.',
-      tech: ['Next.js', 'React', 'Framer Motion', 'OGL / WebGL', 'Tailwind CSS'],
+      id: 'atlal',
+      title: 'Project Atlal (أطلال)',
+      category: 'Mobile 3D & AI Heritage',
+      subtitle: '3D Monument Viewer & Historical Exploration',
+      tag: 'Hackathon 1st Place',
+      metrics: '1st Place Sidi Bouzid &middot; Impeller 3D Engine &middot; Draco/KTX2 &lt;5MB &middot; MapLibre GL',
+      description: '1st Place Hackathon-winning platform reviving Tunisia\'s overlooked archaeological heritage. Combines real-time MapLibre GL geofencing with high-fidelity Impeller 3D monument rendering (<5MB compressed Draco/KTX2 Blender pipeline) and historical RAG exploration served via Supabase Edge Functions.',
+      tech: ['Flutter', 'MapLibre GL', 'Blender / 3D', 'Draco / KTX2', 'RAG / Vector', 'Supabase'],
       folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
       tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
       frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
@@ -255,17 +233,14 @@ export default function ProjectFolders() {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="font-mono text-xs uppercase tracking-widest text-[#66635c] dark:text-[#959086]">
-                Portfolio & Proof of Work
-              </span>
-              <span className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[10px] font-mono font-bold text-amber-800 dark:text-yellow-300">
-                🏆 Hackathon Winner
+                Portfolio &amp; Verified Systems
               </span>
             </div>
             <h2 className="text-4xl sm:text-5xl font-black tracking-tight uppercase text-[#111111] dark:text-[#f0ede6]">
-              Featured Projects.
+              Featured Projects &amp; Systems.
             </h2>
             <p className="mt-3 text-base text-[#666] dark:text-[#999] max-w-xl">
-              From our 1st-place winning 3D heritage platform to deterministic national e-invoicing pipelines and algorithmic quant systems. Hover or click a folder to inspect specs.
+              From algorithmic trading risk engines and applied AI pipelines to freelance client deliverables, compliance prototypes, and our hackathon-winning 3D app. Click any folder to inspect specifications.
             </p>
           </div>
 
@@ -280,15 +255,15 @@ export default function ProjectFolders() {
           </a>
         </div>
 
-        {/* 3D Skeuomorphic Folders Grid (5 Projects: Top 2 Flagships, Bottom 3 Innovations) */}
+        {/* 3D Skeuomorphic Folders Grid (5 Balanced Projects) */}
         <div className="space-y-8">
-          {/* Top Flagship Row: Atlal (1st Place Hackathon) & TuniBill (National Standard) */}
+          {/* Top Row: TrAIdify (Quant Trading) & AI Pipelines */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <FolderCard project={projects[0]} onOpenModal={setActiveModal} />
             <FolderCard project={projects[1]} onOpenModal={setActiveModal} />
           </div>
 
-          {/* Bottom Row: Sovereign Prime, Sahha/BlediMenu, Client Web Apps */}
+          {/* Bottom Row: Client Web Apps, TuniBill, and Atlal */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <FolderCard project={projects[2]} onOpenModal={setActiveModal} />
             <FolderCard project={projects[3]} onOpenModal={setActiveModal} />
@@ -312,9 +287,7 @@ export default function ProjectFolders() {
             <div className="flex items-center gap-2 font-mono text-xs text-[#888] mb-2 uppercase tracking-wider">
               <span>{activeModal.category}</span>
               <span>&middot;</span>
-              <span className={`font-bold ${
-                activeModal.id === 'atlal' ? 'text-amber-600 dark:text-yellow-400' : 'text-emerald-700 dark:text-emerald-400'
-              }`}>
+              <span className="font-bold text-emerald-700 dark:text-emerald-400">
                 {activeModal.tag}
               </span>
             </div>
@@ -326,11 +299,7 @@ export default function ProjectFolders() {
               {activeModal.subtitle}
             </p>
 
-            <div className={`p-4 rounded-xl border font-mono text-xs leading-relaxed mb-6 ${
-              activeModal.id === 'atlal'
-                ? 'bg-amber-500/10 border-amber-500/20 text-[#222] dark:text-[#ddd]'
-                : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10'
-            }`}>
+            <div className="p-4 rounded-xl border font-mono text-xs leading-relaxed mb-6 bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10">
               <span className="font-bold block text-black dark:text-white mb-1">Architectural Verification Metric:</span>
               <span dangerouslySetInnerHTML={{ __html: activeModal.metrics }} />
             </div>

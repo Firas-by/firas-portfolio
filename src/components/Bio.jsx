@@ -45,30 +45,33 @@ export default function Bio() {
               </span>
             </h2>
             <p className="mt-4 text-xl font-medium text-[#444] dark:text-[#bbb]">
-              Full-Stack Software Engineer & Applied AI Developer.
+              Applied AI &amp; Automation Developer · PFE Candidate
             </p>
           </div>
 
           <div className="space-y-4 pt-4 border-t border-black/10 dark:border-white/10 font-mono text-xs">
             <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">
-              <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-400 font-bold mb-1">
-                <Trophy size={14} />
-                <span>Hackathon Winner &middot; 1st Place</span>
-              </div>
-              <span className="font-bold text-sm block">Project Atlal (Tourath)</span>
-              <span className="text-[#666] dark:text-[#aaa]">AI-Guided 3D Heritage Discovery (Flutter & RAG)</span>
+              <span className="text-[#888] uppercase tracking-wider block mb-1 text-[10px]">Industry Internship</span>
+              <span className="font-bold text-sm block">Olumya Technologie</span>
+              <span className="text-[#666] dark:text-[#aaa]">Web &amp; AI Development Intern · Internal Tools</span>
             </div>
 
             <div>
-              <span className="text-[#888] uppercase tracking-wider block mb-1">Academic Pathway</span>
-              <span className="font-bold text-sm block">ISET Sidi Bouzid</span>
-              <span className="text-[#666] dark:text-[#aaa]">Final-Year Capstone Project (PFE) Candidate</span>
+              <span className="text-[#888] uppercase tracking-wider block mb-1 text-[10px]">Freelance Delivery</span>
+              <span className="font-bold text-sm block">Independent Developer</span>
+              <span className="text-[#666] dark:text-[#aaa]">Client Web Apps &middot; Lamset Anaga, Atelier Rana</span>
             </div>
 
             <div>
-              <span className="text-[#888] uppercase tracking-wider block mb-1">Contractor Role</span>
+              <span className="text-[#888] uppercase tracking-wider block mb-1 text-[10px]">Contractor Role</span>
               <span className="font-bold text-sm block">OneForma by Centific</span>
-              <span className="text-[#666] dark:text-[#aaa]">AI Data & Code Evaluation (2,000+ LLM Audits)</span>
+              <span className="text-[#666] dark:text-[#aaa]">AI Code &amp; Reasoning Evaluation (2,000+ Audits)</span>
+            </div>
+
+            <div>
+              <span className="text-[#888] uppercase tracking-wider block mb-1 text-[10px]">Academic Degree</span>
+              <span className="font-bold text-sm block">ISET Sidi Bouzid</span>
+              <span className="text-[#666] dark:text-[#aaa]">Licence Appliquée en Informatique · PFE Candidate</span>
             </div>
           </div>
         </motion.div>
@@ -126,11 +129,11 @@ export default function Bio() {
           className="md:col-span-4 flex flex-col justify-center space-y-6"
         >
           <p className="text-lg md:text-xl font-normal leading-relaxed text-[#333] dark:text-[#ccc]">
-            I design and ship production <strong>Next.js and WebGL</strong> web applications (locked 60 FPS, mobile-budgeted 3D), build regulatory e-invoicing compliance engines, and evaluate frontier LLM code reasoning.
+            I build <strong>prompt engineering pipelines, agentic workflows, and practical automations</strong>. While finishing my Computer Science degree, I freelance building high-performance web applications and engineer quantitative trading systems with Python and MQL5.
           </p>
 
           <p className="text-sm font-normal text-[#666] dark:text-[#aaa] leading-relaxed">
-            Focused on robust systems engineering: deterministic hash invariants, sub-millisecond ZeroMQ IPC watchdog risk gating, and clean modular full-stack architecture.
+            I believe in evidence-gated engineering: no bloated frameworks, zero speculation, and systems I can defend line by line in production.
           </p>
 
           <div className="pt-2">

@@ -7,55 +7,50 @@ export default function TechStack() {
   const stackCategories = [
     {
       id: 'ai',
-      title: 'AI Systems & Architecture',
-      subtitle: 'Agentic workflows, model context protocol & evaluation',
+      title: 'Prompt Engineering & AI Pipelines',
+      subtitle: 'Agentic workflows, prompt evaluation & MCP architecture',
       skills: [
-        { name: 'Model Context Protocol (MCP)', highlight: true, note: 'Advanced Topics Certified' },
+        { name: 'Prompt Engineering', highlight: true, note: 'Chain-of-Thought, Few-Shot & Evals' },
+        { name: 'Model Context Protocol (MCP)', highlight: true, note: 'Tooling & Agent Architecture' },
         { name: 'Claude API', highlight: true, note: 'Frontier LLM Integration' },
-        { name: 'Subagents Architecture', highlight: true, note: 'Autonomous Orchestration' },
-        { name: 'Claude Code in Action', highlight: true, note: 'Terminal Agent Workflows' },
-        { name: 'Prompt Engineering', highlight: false, note: 'Chain-of-Thought & Evals' },
-        { name: 'MQM Linguistic Evaluation', highlight: true, note: '100% Quality Alignment' },
-        { name: 'Antigravity AI Agent', highlight: true, note: 'Autonomous Engineering' },
-        { name: 'RAG Architecture', highlight: false, note: 'Context Retrieval' }
+        { name: 'Agentic Workflows', highlight: true, note: 'Autonomous Multi-Step Pipelines' },
+        { name: 'Subagents Architecture', highlight: true, note: 'Multi-Agent Task Routing' },
+        { name: 'Reasoning & Code Auditing', highlight: true, note: '2,000+ Multi-Turn Annotations' },
+        { name: 'RAG Architecture', highlight: false, note: 'Vector Embeddings & Retrieval' },
+        { name: 'Antigravity AI Agent', highlight: false, note: 'Autonomous Terminal Workflows' }
       ]
     },
     {
       id: 'frontend',
-      title: 'Languages & Core Frameworks',
-      subtitle: 'Modern reactive interfaces and robust backend logic',
+      title: 'Full-Stack Web & Client Delivery',
+      subtitle: 'Modern reactive interfaces, API integrations & freelance web apps',
       skills: [
+        { name: 'React', highlight: true, note: 'Component Architecture & State' },
+        { name: 'Next.js', highlight: true, note: 'App Router & Production Delivery' },
         { name: 'TypeScript', highlight: true, note: 'Strict Type Systems' },
-        { name: 'JavaScript (ES6+)', highlight: false, note: 'Asynchronous Primitives' },
-        { name: 'React', highlight: true, note: 'Hooks & Concurrent Mode' },
-        { name: 'Next.js', highlight: true, note: 'App Router & Turbopack' },
-        { name: 'Python', highlight: true, note: 'FastAPI & Data Processing' },
-        { name: 'Flutter & Dart', highlight: true, note: 'Cross-Platform Native' },
-        { name: 'Node.js', highlight: false, note: 'Event-driven I/O' },
-        { name: 'Express', highlight: false, note: 'REST Services' },
-        { name: 'Tailwind CSS', highlight: true, note: 'Utility-first Architecture' },
-        { name: 'WebGL / Three.js', highlight: true, note: 'Interactive 3D Shaders' },
-        { name: 'Blender 3D Pipeline', highlight: true, note: 'Draco / KTX2 LOD' },
-        { name: 'Framer Motion', highlight: false, note: 'Spring Physics' },
-        { name: 'MQL5', highlight: false, note: 'MetaTrader Algorithmic Bridge' },
+        { name: 'JavaScript (ES6+)', highlight: false, note: 'Async Primitives & DOM' },
+        { name: 'Python', highlight: true, note: 'Automations & Data Pipelines' },
+        { name: 'Tailwind CSS', highlight: true, note: 'Modern Responsive Design' },
+        { name: 'WebGL / Three.js', highlight: true, note: 'Interactive Shaders & 3D' },
+        { name: 'Framer Motion', highlight: false, note: 'Spring Physics & Choreography' },
+        { name: 'Node.js', highlight: false, note: 'Event-driven Services' },
+        { name: 'Flutter & Dart', highlight: false, note: 'Cross-Platform Mobile (Atlal)' }
       ]
     },
     {
       id: 'infra',
-      title: 'Tools, Data & Infrastructure',
-      subtitle: 'Databases, validation standards, IPC and CI/CD pipelines',
+      title: 'Quant Systems, Data & Infra',
+      subtitle: 'Algorithmic trading risk controls, IPC, databases & containerization',
       skills: [
-        { name: 'PostgreSQL', highlight: true, note: 'Relational Schemas' },
-        { name: 'SQL', highlight: false, note: 'Queries & Indexing' },
-        { name: 'Docker', highlight: true, note: 'Containerization' },
-        { name: 'Git & GitHub', highlight: true, note: 'Version Architecture' },
-        { name: 'ZeroMQ IPC', highlight: true, note: '<0.1ms Message Bus' },
-        { name: 'RESTful APIs', highlight: false, note: 'Idempotent Endpoints' },
-        { name: 'Linux / Bash', highlight: false, note: 'Server Administration' },
-        { name: 'XML / C14N', highlight: true, note: 'Canonical Standard TEIF' },
-        { name: 'MapLibre GL', highlight: false, note: 'Vector Maps Pipeline' },
-        { name: 'Unit Testing (Jest)', highlight: false, note: 'Property Permutations' },
-        { name: 'Vercel / Netlify', highlight: false, note: 'Edge CDN' }
+        { name: 'MQL5 / MetaTrader 5', highlight: true, note: 'Algorithmic Execution Engine' },
+        { name: 'ZeroMQ TCP IPC', highlight: true, note: '<0.1ms Inter-Process Bus' },
+        { name: 'Quant Risk Controls', highlight: true, note: 'Hard 1% Caps & Circuit Breakers' },
+        { name: 'PostgreSQL & SQL', highlight: true, note: 'Relational Schemas & Queries' },
+        { name: 'Docker', highlight: false, note: 'Containerization & Environments' },
+        { name: 'Git & GitHub', highlight: true, note: 'Version Control & Workflows' },
+        { name: 'XML / C14N', highlight: false, note: 'Tunisian TEIF Invoice Standard' },
+        { name: 'Linux / Bash', highlight: false, note: 'Automation Scripts & CLI' },
+        { name: 'MapLibre GL', highlight: false, note: 'Vector Geospatial Mapping' }
       ]
     }
   ];

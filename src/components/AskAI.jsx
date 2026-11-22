@@ -7,7 +7,7 @@ export default function AskAI() {
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
-      text: "Hello! I'm Firas's AI Copilot. Ask me anything about his technical stack, projects (Atlal Hackathon win, TuniBill, Sovereign Prime), or PFE internship availability!"
+      text: "Hello! I'm Firas's AI Copilot. Ask me anything about his prompt engineering & AI pipelines, his internship at Olumya Technologie, freelance client work, algorithmic trading system, or PFE internship availability!"
     }
   ]);
   const [input, setInput] = useState('');
@@ -22,10 +22,10 @@ export default function AskAI() {
   }, []);
 
   const quickPrompts = [
-    "Atlal Hackathon Win 🏆",
-    "What is TuniBill?",
-    "Anthropic Certifications?",
-    "PFE Internship Details?"
+    "Olumya Internship",
+    "Trading System (TrAIdify)",
+    "Freelance Client Work",
+    "PFE Candidate Info"
   ];
 
   const handleSend = (userText) => {
@@ -41,20 +41,22 @@ export default function AskAI() {
       let reply = "I'm equipped to share verified details on Firas's engineering background. You can reach him directly at firasbenyacoub@gmail.com or via LinkedIn!";
       const q = query.toLowerCase();
 
-      if (q.includes('atlal') || q.includes('hackathon') || q.includes('winner') || q.includes('heritage') || q.includes('tourath') || q.includes('sidi bouzid')) {
-        reply = "🏆 Atlal won 1st Place at the National Sidi Bouzid Hackathon (Nov 2026)! It's an AI-guided 3D heritage discovery platform for Tunisia's forgotten Roman & Berber archaeological ruins. Stack: Flutter, MapLibre GL for GPS geofencing, Impeller 3D Scene engine with Draco/KTX2-compressed Blender models (<5MB), and a historical RAG companion via Supabase Edge Functions.";
+      if (q.includes('olumya') || q.includes('intern') && !q.includes('pfe')) {
+        reply = "Firas worked as a Web & AI Development Intern at Olumya Technologie, contributing to internal web tooling and automating repetitive workflows using Python scripts and LLM API integrations.";
+      } else if (q.includes('traidify') || q.includes('trading') || q.includes('quant') || q.includes('sovereign') || q.includes('mql5') || q.includes('gold')) {
+        reply = "TrAIdify / Sovereign Prime is Firas's personal quantitative trading system for Gold (XAUUSD). It decouples strategy analysis (Python brain) from rapid execution (MQL5 on MetaTrader 5) via sub-millisecond ZeroMQ TCP IPC, fortified with a hard 1% risk cap, 50ms heartbeat watchdog, and automated daily drawdown circuit breakers.";
+      } else if (q.includes('freelance') || q.includes('client') || q.includes('lamset') || q.includes('rana')) {
+        reply = "Firas freelances building production web applications for independent clients, including luxury and boutique brands like Lamset Anaga and Atelier Rana. He builds responsive product catalogs, fluid scroll interactions, and lightweight mobile asset delivery under strict bandwidth budgets.";
+      } else if (q.includes('prompt') || q.includes('pipeline') || q.includes('centific') || q.includes('oneforma') || q.includes('reasoning') || q.includes('mcp')) {
+        reply = "Firas specializes in applied prompt engineering, agentic workflows, and LLM evaluation. As a contractor for OneForma by Centific, he audited over 2,000 multi-turn code reasoning chains and prompt outputs (Python, JavaScript). He also builds custom autonomous agents using Model Context Protocol (MCP) and Claude API.";
+      } else if (q.includes('atlal') || q.includes('hackathon') || q.includes('winner') || q.includes('heritage') || q.includes('tourath') || q.includes('sidi bouzid')) {
+        reply = "Atlal won 1st Place at the National Sidi Bouzid Hackathon (Nov 2026). It's an AI-guided 3D monument viewer and RAG exploration companion for Tunisia's historical ruins, built with Flutter, MapLibre GL for GPS geofencing, and Blender 3D models.";
+      } else if (q.includes('pfe') || q.includes('candidate') || q.includes('iset') || q.includes('education') || q.includes('hire') || q.includes('availab')) {
+        reply = "Firas is a final-year Computer Science student (Licence Appliquée en Technologies de l'Informatique) at ISET Sidi Bouzid, actively seeking an End-of-Studies (PFE) internship in applied AI, automation pipelines, or modern full-stack development.";
       } else if (q.includes('tunibill') || q.includes('invoicing') || q.includes('elfatoora') || q.includes('teif')) {
-        reply = "TuniBill is Firas's national e-invoicing prototype implementing Tunisia's Elfatoora (TEIF v1.0) standard. It features C14N canonicalization, XML schema validation, and passed 1,000+ automated permutation tests ensuring 100% arithmetic reconciliation on VAT and fiscal stamps with <15ms latency.";
-      } else if (q.includes('anthropic') || q.includes('certif') || q.includes('credential') || q.includes('mqm')) {
-        reply = "Firas holds 13 verified Anthropic Academy credentials (October 2026) covering Model Context Protocol (Intro & Advanced), Building with Claude API, Subagents Architecture, and Claude Code in Action. He is also a certified MQM (Multilingual Quality Metric) evaluator with 100% grammar and comprehension ratings.";
-      } else if (q.includes('pfe') || q.includes('intern') || q.includes('availab') || q.includes('hire') || q.includes('education')) {
-        reply = "Firas is in his final year of Licence Appliquée en Technologies de l'Informatique at ISET Sidi Bouzid and is actively seeking a PFE (End-of-Studies) internship in full-stack web architecture and applied AI systems. He is open to remote or on-site relocation.";
-      } else if (q.includes('sovereign') || q.includes('trading') || q.includes('quant') || q.includes('risk')) {
-        reply = "Sovereign Prime is a dual-process algorithmic risk engine: a Python intelligence service communicating over sub-millisecond ZeroMQ TCP IPC with an MQL5 execution layer on MetaTrader 5, fortified with a 50 ms heartbeat fail-safe watchdog and 1% per-trade risk caps.";
-      } else if (q.includes('sahha') || q.includes('bledimenu') || q.includes('webxr') || q.includes('3d') || q.includes('ar')) {
-        reply = "Sahha / BlediMenu is a mobile WebXR concept for interactive 3D restaurant dish previews directly in the mobile browser (<2s load time, Draco-compressed GLTF assets, locked 60 FPS).";
+        reply = "TuniBill is Firas's electronic invoicing compliance prototype implementing Tunisia's upcoming Elfatoora (TEIF v1.0) standard with C14N XML canonicalization, arithmetic reconciliation, and SHA-256 verification with <15ms latency.";
       } else if (q.includes('stack') || q.includes('tech') || q.includes('skill')) {
-        reply = "Firas's core stack spans: React, Next.js, TypeScript, Flutter, Python, Node.js, PostgreSQL, Docker, ZeroMQ, WebGL / Three.js, MapLibre GL, and Model Context Protocol (MCP).";
+        reply = "Firas's core stack covers: Prompt Engineering, Agentic Pipelines, Claude API, MCP, React, Next.js, TypeScript, Python, Tailwind CSS, WebGL, MQL5, and ZeroMQ.";
       }
 
       setMessages(prev => [...prev, { sender: 'bot', text: reply }]);
