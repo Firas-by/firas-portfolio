@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Trophy, ShieldCheck, Cpu, Code2 } from 'lucide-react';
-import PortraitJourney from './PortraitJourney';
 
 export default function Bio() {
   const cardRef = useRef(null);
@@ -23,14 +22,11 @@ export default function Bio() {
   };
 
   return (
-    <section 
-      id="about" 
+    <div 
+      id="biography" 
       data-sc-act="flow"
-      className="relative py-24 px-6 md:px-16 border-t border-black/10 dark:border-white/10"
+      className="biography relative py-24 px-6 md:px-16 border-t border-black/10 dark:border-white/10"
     >
-      {/* 3D Flying Avatar Card from Hero to Bio */}
-      <PortraitJourney />
-
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center relative z-10">
         
         {/* Left Column: Greeting & Current Roles */}
@@ -78,13 +74,7 @@ export default function Bio() {
         </motion.div>
 
         {/* Center Column: Interactive 3D Parallax Tilt Avatar Card */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
-          className="md:col-span-4 flex justify-center perspective-[1000px]"
-        >
+        <div className="md:col-span-4 flex justify-center perspective-[1000px]">
           <div 
             ref={cardRef}
             onMouseMove={handleMouseMove}
@@ -125,7 +115,7 @@ export default function Bio() {
               className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-60" 
             />
           </div>
-        </motion.div>
+        </div>
 
         {/* Right Column: Narrative & Primary CTA */}
         <motion.div 
@@ -155,6 +145,6 @@ export default function Bio() {
         </motion.div>
 
       </div>
-    </section>
+    </div>
   );
 }

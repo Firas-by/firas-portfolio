@@ -5,14 +5,12 @@ import { Sparkles, Terminal } from 'lucide-react';
 
 export default function Hero() {
   const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [0, 400], [1, 0.2]);
-  const y = useTransform(scrollY, [0, 400], [0, 80]);
-  const scale = useTransform(scrollY, [0, 400], [1, 0.96]);
+  const opacity = useTransform(scrollY, [0, 450], [1, 0.4]);
 
   return (
     <motion.section 
       id="hero" 
-      style={{ opacity, y, scale }}
+      style={{ opacity }}
       className="relative min-h-[95vh] flex flex-col justify-between pt-28 pb-12 px-6 md:px-16 overflow-hidden paper-bg"
     >
       {/* Ambient Monospace Code Background with Subtle Parallax */}

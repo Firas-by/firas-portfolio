@@ -3,13 +3,18 @@ import React, { useRef, useEffect } from 'react';
 export default function PortraitJourney() {
   const containerRef = useRef(null);
   const cardRef = useRef(null);
+  const glintFrontRef = useRef(null);
+  const glintBackRef = useRef(null);
 
   useEffect(() => {
     const journeyEl = containerRef.current;
     const cardEl = cardRef.current;
-    const aboutSection = journeyEl?.closest('#about') || document.getElementById('about');
-    const heroLink = document.querySelector('.hero-portrait-link');
-    const bioCard = document.querySelector('.bio-portrait');
+    const glintFront = glintFrontRef.current;
+    const glintBack = glintBackRef.current;
+
+    const aboutSection = journeyEl?.closest('.about-section') || document.querySelector('.about-section');
+    const heroLink = aboutSection?.querySelector('.hero-portrait-link');
+    const bioCard = aboutSection?.querySelector('.bio-portrait');
 
     if (!journeyEl || !cardEl || !aboutSection || !heroLink || !bioCard) {
       return;
@@ -20,48 +25,74 @@ export default function PortraitJourney() {
     const stickyStage = journeyEl.querySelector('.portrait-sticky-stage');
 
     let animFrameId = 0;
-    let smoothProgress = 0; // u (smoothed)
-    let targetProgress = 0; // h (scroll-derived)
-    let scrollStart = 0; // p
-    let scrollRange = 1; // m
-    let scaleXRatio = 0.5; // f
-    let scaleYRatio = 0.5; // x
-    let deltaY = 0; // j
-    let deltaX = 0; // g
-    let heroRadius = 10; // y
-    let bioRadius = 16; // v
-    let lastTime = 0;
+    let smoothProgress = 0;
+    let targetProgress = 0;
+    let scrollStart = 0;
+    let scrollRange = 1;
+    let scaleXRatio = 0.5;
+    let scaleYRatio = 0.5;
+    let deltaY = 0;
+    let deltaX = 0;
+    let wasActive = false;
     let isUnmounted = false;
 
-    // Apply the 3D perspective flip and interpolation
+    // Apply the elevated 3D multi-axis flight transform
     const applyTransform = () => {
-      const sx = scaleXRatio + (1 - scaleXRatio) * smoothProgress;
-      const sy = scaleYRatio + (1 - scaleYRatio) * smoothProgress;
-      // Smoothstep curve for the 3D 180-degree flip
-      const flipFactor = smoothProgress * smoothProgress * (3 - 2 * smoothProgress);
-      
+      // 1. Position Interpolation (X, Y)
       const currentDeltaX = deltaX * (1 - smoothProgress);
       const currentDeltaY = deltaY * (1 - smoothProgress);
+
+      // 2. 3D Arc Elevation (Z-Lift toward the viewer)
+      // Card lifts smoothly toward the screen by up to 130px at mid-flight
+      const arcFactor = Math.sin(smoothProgress * Math.PI);
+      const liftZ = arcFactor * 130;
+
+      // 3. Smooth Sinusoidal 180° Flip (Zero jerk on start & landing)
+      const flipFactor = 0.5 * (1 - Math.cos(smoothProgress * Math.PI));
       const currentRotateY = 180 * flipFactor;
-      const currentRadius = heroRadius + (bioRadius - heroRadius) * smoothProgress;
 
-      cardEl.style.transform = `perspective(1200px) translate3d(${currentDeltaX}px, ${currentDeltaY}px, 0) scale(${sx}, ${sy}) rotateY(${currentRotateY}deg)`;
-      cardEl.style.borderRadius = `${currentRadius}px`;
-      cardEl.style.willChange = smoothProgress > 0 && smoothProgress < 1 ? 'transform' : 'auto';
+      // 4. Dynamic Aerodynamic Pitch & Roll Banking
+      // Tilts backwards slightly (-11deg) during ascent, levels out cleanly on touchdown
+      const pitchX = -11 * arcFactor;
+      // Subtle bank into the lateral trajectory
+      const rollZ = (deltaX !== 0 ? (deltaX > 0 ? -5 : 5) : 0) * arcFactor;
 
-      const isActive = targetProgress > 0 || smoothProgress > 0;
-      aboutSection.classList.toggle('portrait-motion-active', isActive);
-      document.body.classList.toggle('portrait-motion-active', isActive);
+      // 5. Dimension Scale Interpolation
+      const sx = scaleXRatio + (1 - scaleXRatio) * smoothProgress;
+      const sy = scaleYRatio + (1 - scaleYRatio) * smoothProgress;
+
+      // 6. Apply composite hardware-accelerated 3D transform
+      cardEl.style.transform = `perspective(1200px) translate3d(${currentDeltaX}px, ${currentDeltaY}px, ${liftZ}px) rotateX(${pitchX}deg) rotateY(${currentRotateY}deg) rotateZ(${rollZ}deg) scale(${sx}, ${sy})`;
+
+      // 7. Dynamic Atmosphere Elevation Shadow
+      const shadowY = Math.round(20 + 38 * arcFactor);
+      const shadowBlur = Math.round(30 + 55 * arcFactor);
+      const shadowAlpha = (0.28 + 0.22 * arcFactor).toFixed(3);
+      cardEl.style.boxShadow = `0 ${shadowY}px ${shadowBlur}px -12px rgba(0, 0, 0, ${shadowAlpha})`;
+
+      // 8. Specular Glint Highlight during peak 3D turn
+      if (glintFront && glintBack) {
+        const glintOpacity = (arcFactor * 0.42).toFixed(2);
+        glintFront.style.opacity = glintOpacity;
+        glintBack.style.opacity = glintOpacity;
+      }
+
+      // 9. Active State Management without layout thrashing
+      const isActive = targetProgress > 0.001 || smoothProgress > 0.001;
+      if (isActive !== wasActive) {
+        wasActive = isActive;
+        aboutSection.classList.toggle('portrait-motion-active', isActive);
+        document.body.classList.toggle('portrait-motion-active', isActive);
+      }
     };
 
-    // Physics step with exponential decay lerping
-    const stepPhysics = (timestamp) => {
-      const dt = lastTime ? Math.min(timestamp - lastTime, 64) : 16.67;
-      lastTime = timestamp;
-
-      // Exponential decay toward target
-      const lerpSpeed = isMobileCoarse.matches ? 100 : 65;
-      smoothProgress += (targetProgress - smoothProgress) * (1 - Math.exp(-dt / lerpSpeed));
+    // Responsive, high-frequency physics step
+    const stepPhysics = () => {
+      // High-frequency responsive smoothing:
+      // Desktop: 0.18 factor reaches target in ~70ms without sluggish drag
+      // Touch mobile: 0.22 factor keeps card glued to the finger
+      const alpha = isMobileCoarse.matches ? 0.22 : 0.18;
+      smoothProgress += (targetProgress - smoothProgress) * alpha;
 
       const isSettled = Math.abs(targetProgress - smoothProgress) < 1e-4;
       if (isSettled) {
@@ -74,33 +105,27 @@ export default function PortraitJourney() {
         animFrameId = requestAnimationFrame(stepPhysics);
       } else {
         animFrameId = 0;
-        lastTime = 0;
       }
     };
 
-    // Scroll listener: updates targetProgress
+    // Scroll listener: updates targetProgress immediately
     const handleScroll = () => {
       if (!noPrefMotion.matches) return;
       const currentY = window.scrollY;
       targetProgress = Math.max(0, Math.min(1, (currentY - scrollStart) / scrollRange));
-      
-      const isActive = targetProgress > 0 || smoothProgress > 0;
-      aboutSection.classList.toggle('portrait-motion-active', isActive);
-      document.body.classList.toggle('portrait-motion-active', isActive);
 
       if (!animFrameId && targetProgress !== smoothProgress) {
         animFrameId = requestAnimationFrame(stepPhysics);
       }
     };
 
-    // Measure geometry and set up boundaries
+    // Precise geometry calibration
     const recomputeGeometry = () => {
       if (isUnmounted) return;
       if (animFrameId) {
         cancelAnimationFrame(animFrameId);
         animFrameId = 0;
       }
-      lastTime = 0;
 
       if (!noPrefMotion.matches) {
         aboutSection.classList.remove('portrait-motion-ready', 'portrait-motion-active');
@@ -108,10 +133,7 @@ export default function PortraitJourney() {
         return;
       }
 
-      aboutSection.classList.add('portrait-motion-ready');
-      document.body.classList.add('portrait-motion-ready');
-
-      const journeyRect = journeyEl.getBoundingClientRect();
+      const aboutRect = aboutSection.getBoundingClientRect();
       const heroRect = heroLink.getBoundingClientRect();
       const bioRect = bioCard.getBoundingClientRect();
 
@@ -119,10 +141,11 @@ export default function PortraitJourney() {
         ? (stickyStage ? stickyStage.getBoundingClientRect().height : window.innerHeight)
         : document.documentElement.clientHeight;
 
-      const dockTopOffset = bioRect.top - journeyRect.top;
+      // Vertical docking offset inside the sticky stage to center the bio card in viewport
+      const S = (viewportH - bioRect.height) / 2;
 
-      scrollStart = heroRect.top + window.scrollY - 80;
-      scrollRange = bioRect.top + window.scrollY - scrollStart - (viewportH - bioRect.height) / 2;
+      scrollStart = aboutRect.top + window.scrollY;
+      scrollRange = bioRect.top + window.scrollY - scrollStart - S;
 
       if (scrollRange <= 0 || !bioRect.width) {
         aboutSection.classList.remove('portrait-motion-ready', 'portrait-motion-active');
@@ -133,19 +156,16 @@ export default function PortraitJourney() {
       scaleXRatio = heroRect.width / bioRect.width;
       scaleYRatio = heroRect.height / bioRect.height;
 
-      // Calculate horizontal and vertical offsets when u = 0
-      deltaX = heroRect.left + heroRect.width / 2 - (bioRect.left + bioRect.width / 2);
-      deltaY = heroRect.top + window.scrollY - (bioRect.top + window.scrollY);
+      // Calculate initial offsets when smoothProgress = 0
+      deltaX = (heroRect.left + heroRect.width / 2) - (bioRect.left + bioRect.width / 2);
+      deltaY = (heroRect.top + window.scrollY) - scrollStart - S - (bioRect.height - heroRect.height) / 2;
 
-      heroRadius = parseFloat(window.getComputedStyle(heroLink).borderTopLeftRadius || '10') / Math.min(scaleXRatio, scaleYRatio);
-      bioRadius = parseFloat(window.getComputedStyle(bioCard).borderTopLeftRadius || '16');
-
-      // Set dimension and static position of card inside sticky stage
-      journeyEl.style.height = `${bioCard.offsetTop + bioRect.height + 120}px`;
+      // Set dimension and sticky stage boundary
+      journeyEl.style.height = `${scrollRange + viewportH}px`;
       cardEl.style.width = `${bioRect.width}px`;
       cardEl.style.height = `${bioRect.height}px`;
-      cardEl.style.left = `${bioRect.left - journeyRect.left}px`;
-      cardEl.style.top = `${dockTopOffset}px`;
+      cardEl.style.left = `${bioRect.left - aboutRect.left}px`;
+      cardEl.style.top = `${S}px`;
 
       targetProgress = smoothProgress = Math.max(0, Math.min(1, (window.scrollY - scrollStart) / scrollRange));
       applyTransform();
@@ -189,13 +209,18 @@ export default function PortraitJourney() {
   return (
     <div ref={containerRef} className="portrait-journey" aria-hidden="true">
       <div className="portrait-sticky-stage">
-        <div ref={cardRef} className="portrait-card">
+        <div ref={cardRef} className="portrait-card rounded-2xl">
           {/* Front Face: Grayscale Editorial Portrait (starts in Hero) */}
           <div className="portrait-face portrait-face-front bg-[#e0ded6] dark:bg-[#1a1b22]">
             <img 
               src="/firas.jpg" 
               alt="Firas Ben Yacoub" 
               className="w-full h-full object-cover object-[center_20%] filter contrast-[1.08] grayscale" 
+            />
+            {/* Dynamic Specular Sheen during flight */}
+            <div 
+              ref={glintFrontRef}
+              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/25 to-transparent opacity-0" 
             />
           </div>
 
@@ -218,6 +243,12 @@ export default function PortraitJourney() {
                 Djerba &middot; Tunisia
               </span>
             </div>
+
+            {/* Dynamic Specular Sheen during flight */}
+            <div 
+              ref={glintBackRef}
+              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/25 to-transparent opacity-0" 
+            />
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
+import PortraitJourney from './components/PortraitJourney';
 import Hero from './components/Hero';
 import Bio from './components/Bio';
 import TechStack from './components/TechStack';
@@ -53,11 +54,12 @@ export default function App() {
 
       {/* Main Sequential Narrative */}
       <main className="flex-1 w-full relative z-10">
-        {/* Act 1: Brutalist Hero */}
-        <Hero />
-
-        {/* Act 2: Identity & Value Proposition */}
-        <Bio />
+        {/* Act 1 & 2: About Section (3D Flying Portrait + Hero + Biography) */}
+        <section id="about" className="about-section relative">
+          <PortraitJourney />
+          <Hero />
+          <Bio />
+        </section>
 
         {/* Act 3: Technical Competencies & High-Contrast Pills */}
         <TechStack />

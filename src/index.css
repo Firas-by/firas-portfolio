@@ -307,6 +307,10 @@ body {
 }
 
 /* 3D Portrait Flight Transition (Hero to Bio) */
+.about-section {
+  position: relative;
+}
+
 .portrait-journey {
   z-index: 25;
   pointer-events: none;
@@ -325,8 +329,11 @@ body {
 
 .portrait-card {
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   position: absolute;
+  border-radius: 16px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  will-change: transform;
 }
 
 .portrait-face {
