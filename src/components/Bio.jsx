@@ -114,12 +114,6 @@ export default function Bio() {
                 <span className="font-mono text-xs text-white/80 mt-0.5">
                   Djerba &middot; Tunisia
                 </span>
-                
-                {/* Status Badges */}
-                <div className="mt-3 flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/25 text-[10px] font-mono shadow-sm">
-                  <ShieldCheck size={12} className="text-emerald-400" />
-                  <span>13x Anthropic Verified &middot; SWE</span>
-                </div>
               </div>
             </div>
 
