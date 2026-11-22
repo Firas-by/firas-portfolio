@@ -49,7 +49,7 @@ export default function Timeline() {
     {
       stepClass: 'journey-step-5',
       badge: 'PFE Candidate',
-      period: '2023 – 2026',
+      period: '2024 – Expected 2027',
       title: 'Licence Appliquée en',
       subtitle: "Technologies de l'Info",
       place: 'ISET Sidi Bouzid',

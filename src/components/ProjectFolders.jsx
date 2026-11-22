@@ -1,9 +1,35 @@
-import React, { useState } from 'react';
-import { ArrowUpRight, Folder, FileCode, CheckCircle2, ExternalLink, X, Sparkles, Layers } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { ArrowUpRight, Folder, FileCode, CheckCircle2, ExternalLink, X, Sparkles, Layers, Cpu, ShieldCheck } from 'lucide-react';
 
 function FolderCard({ project, onOpenModal }) {
+  const cardRef = useRef(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
+
+  // Mobile Touch Peek: Briefly lift papers when card enters viewport on touch screens
+  useEffect(() => {
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    if (!isTouch || !cardRef.current) return;
+
+    let peekTimeout;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setHovered(true);
+          peekTimeout = setTimeout(() => {
+            setHovered(false);
+          }, 900);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.45 });
+
+    observer.observe(cardRef.current);
+    return () => {
+      observer.disconnect();
+      if (peekTimeout) clearTimeout(peekTimeout);
+    };
+  }, []);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -19,6 +45,7 @@ function FolderCard({ project, onOpenModal }) {
 
   return (
     <div 
+      ref={cardRef}
       onClick={() => onOpenModal(project)}
       onMouseEnter={() => setHovered(true)}
       onMouseMove={handleMouseMove}
@@ -155,7 +182,7 @@ export default function ProjectFolders() {
       folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
       tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
       frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
-      link: 'https://github.com/firasby',
+      link: 'https://github.com/Firas-by/Traidify-Sovereign',
       demo: null
     },
     {
@@ -170,7 +197,7 @@ export default function ProjectFolders() {
       folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
       tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
       frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
-      link: 'https://github.com/firasby',
+      link: 'https://github.com/Firas-by',
       demo: null
     },
     {
@@ -185,7 +212,8 @@ export default function ProjectFolders() {
       folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
       tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
       frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
-      link: 'https://github.com/firasby',
+      link: null,
+      note: 'Client Production (Private Repositories)',
       demo: null
     },
     {
@@ -200,7 +228,7 @@ export default function ProjectFolders() {
       folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
       tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
       frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
-      link: 'https://github.com/firasby/TuniBill',
+      link: 'https://github.com/Firas-by/TuniBill',
       demo: null
     },
     {
@@ -215,7 +243,7 @@ export default function ProjectFolders() {
       folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
       tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
       frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
-      link: 'https://github.com/firasby',
+      link: 'https://github.com/Firas-by',
       demo: null
     }
   ];
@@ -304,6 +332,30 @@ export default function ProjectFolders() {
               <span dangerouslySetInnerHTML={{ __html: activeModal.metrics }} />
             </div>
 
+            {/* Sovereign Topology & IPC Diagram */}
+            {activeModal.id === 'traidify' && (
+              <div className="mb-6 p-4 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 font-mono text-[11px]">
+                <span className="font-bold uppercase tracking-wider text-xs block mb-3 text-black dark:text-white flex items-center gap-1.5">
+                  <Cpu size={14} className="text-emerald-600 dark:text-emerald-400" />
+                  <span>Dual-Process Topology &amp; IPC Architecture</span>
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                  <div className="p-3 rounded-lg bg-white dark:bg-[#1a1b22] border border-black/10 dark:border-white/10">
+                    <span className="text-emerald-700 dark:text-emerald-400 font-bold block text-xs">Python Brain</span>
+                    <span className="text-[10px] text-[#666] dark:text-[#aaa] block mt-1">LightGBM Signal Inference &middot; Monte Carlo Verification</span>
+                  </div>
+                  <div className="flex flex-col items-center justify-center p-2 rounded-lg bg-[#dfdbd1] dark:bg-[#20222a] border border-black/5 dark:border-white/5">
+                    <span className="font-bold text-[10px] text-black dark:text-white">&larr; ZeroMQ TCP &rarr;</span>
+                    <span className="text-[9px] text-[#666] dark:text-[#aaa] mt-0.5">&lt;0.1ms IPC &middot; 50ms Watchdog</span>
+                  </div>
+                  <div className="p-3 rounded-lg bg-white dark:bg-[#1a1b22] border border-black/10 dark:border-white/10">
+                    <span className="text-emerald-700 dark:text-emerald-400 font-bold block text-xs">MetaTrader 5</span>
+                    <span className="text-[10px] text-[#666] dark:text-[#aaa] block mt-1">MQL5 Execution Engine &middot; Hard 1% Loss Cap</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
             <p className="text-base leading-relaxed text-[#333] dark:text-[#ccc] mb-6">
               {activeModal.description}
             </p>
@@ -319,18 +371,23 @@ export default function ProjectFolders() {
               </div>
             </div>
 
-            <div className="flex gap-4 pt-4 border-t border-black/10 dark:border-white/10">
-              {activeModal.link && (
+            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-black/10 dark:border-white/10 font-mono text-xs">
+              {activeModal.link ? (
                 <a 
                   href={activeModal.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-black text-white dark:bg-white dark:text-black px-5 py-2.5 rounded-full font-mono text-xs font-bold hover:scale-105 transition-transform"
+                  className="inline-flex items-center gap-2 bg-black text-white dark:bg-white dark:text-black px-5 py-2.5 rounded-full font-bold hover:scale-105 transition-transform"
                 >
                   <FileCode size={14} />
                   <span>View Repository</span>
                 </a>
-              )}
+              ) : activeModal.note ? (
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/5 dark:bg-white/10 text-[#666] dark:text-[#bbb] font-medium text-xs">
+                  <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400" />
+                  <span>{activeModal.note}</span>
+                </span>
+              ) : null}
             </div>
           </div>
         </div>

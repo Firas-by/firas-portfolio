@@ -100,7 +100,7 @@ export default function Navbar({ isDark, setIsDark }) {
     setMenuOpen(true);
   };
 
-  // When modal mounts, animate in cleanly and reset any previous transform
+  // When modal mounts, animate in cleanly and reset any previous transform, handle Escape key & focus management
   useEffect(() => {
     if (menuOpen && modalRef.current) {
       const dialog = modalRef.current;
@@ -116,6 +116,20 @@ export default function Navbar({ isDark, setIsDark }) {
         duration: 0.35,
         ease: "power3.out"
       });
+
+      const onKeyDown = (e) => {
+        if (e.key === 'Escape') {
+          handleCloseMenu();
+        }
+      };
+      document.addEventListener('keydown', onKeyDown);
+      const prevActiveElement = document.activeElement;
+      dialog.querySelector('a, button')?.focus();
+
+      return () => {
+        document.removeEventListener('keydown', onKeyDown);
+        prevActiveElement?.focus?.();
+      };
     }
   }, [menuOpen]);
 
@@ -164,6 +178,10 @@ export default function Navbar({ isDark, setIsDark }) {
         >
           <div 
             ref={modalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation Menu"
+            tabIndex={-1}
             className="bg-[#faf8f5] dark:bg-[#15161c] text-[#121212] dark:text-[#f0ede6] p-8 sm:p-12 md:p-14 rounded-3xl max-w-xl w-full border border-black/10 dark:border-white/10 shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[520px]"
           >
             {/* Top Bar with 'close' Text and Circular [X] Icon */}

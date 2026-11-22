@@ -54,43 +54,64 @@ export async function verifyAuditPayload(site) {
         <span className="hidden sm:inline">Djerba &middot; Medenine &middot; Tunis &middot; Remote</span>
       </div>
 
-      {/* Massive Brutalist Headline with Interactive Decryption */}
-      <div className="my-auto py-8 z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="text-[13vw] sm:text-[11vw] md:text-[9.5vw] font-black tracking-tighter leading-[0.88] uppercase select-none text-[#111111] dark:text-[#f0ede6]">
-            <div className="flex items-baseline">
-              <span className="text-[#888] font-normal mr-2">&lt;</span>
-              <DecryptedText 
-                text="APPLIED AI" 
-                speed={35}
-                maxIterations={12}
-                className="tracking-tighter" 
-                animateOn="hover"
-              />
+      {/* Massive Brutalist Headline with Portrait to the right */}
+      <div className="my-auto py-6 z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-12">
+        <div className="flex-1">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="text-[12vw] sm:text-[10vw] lg:text-[7.8vw] font-black tracking-tighter leading-[0.88] uppercase select-none text-[#111111] dark:text-[#f0ede6]">
+              <div className="flex items-baseline">
+                <span className="text-[#888] font-normal mr-2">&lt;</span>
+                <DecryptedText 
+                  text="APPLIED AI" 
+                  speed={35}
+                  maxIterations={12}
+                  className="tracking-tighter" 
+                  animateOn="hover"
+                />
+              </div>
+              <div className="flex items-baseline">
+                <DecryptedText 
+                  text="DEVELOPER" 
+                  speed={40}
+                  maxIterations={14}
+                  className="tracking-tighter" 
+                  animateOn="hover"
+                />
+                <span className="text-[#888] font-normal ml-2">/&gt;</span>
+              </div>
             </div>
-            <div className="flex items-baseline">
-              <DecryptedText 
-                text="DEVELOPER" 
-                speed={40}
-                maxIterations={14}
-                className="tracking-tighter" 
-                animateOn="hover"
-              />
-              <span className="text-[#888] font-normal ml-2">/&gt;</span>
-            </div>
-          </div>
-        </motion.div>
+          </motion.div>
 
-        {/* Centered Hero Portrait Card Anchor (3D Flight Launch Point) */}
-        <div className="relative my-6 flex justify-center">
+          {/* Subtitle Badge Row */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4, duration: 0.8 }}
+            className="mt-6 flex flex-wrap items-center gap-3 text-xs font-mono"
+          >
+            <span className="px-3 py-1 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold flex items-center gap-1.5 shadow-sm">
+              <Sparkles size={12} className="text-yellow-400" />
+              Prompt Engineering &amp; AI Pipelines
+            </span>
+            <span className="px-3 py-1 rounded-full bg-[#dfdbd1] dark:bg-[#20222a] border border-black/5 dark:border-white/5 font-medium">
+              Freelance &amp; Workflow Automations
+            </span>
+            <span className="px-3 py-1 rounded-full bg-[#dfdbd1] dark:bg-[#20222a] border border-black/5 dark:border-white/5 font-medium">
+              Python &middot; Next.js &middot; MQL5 &middot; MCP
+            </span>
+          </motion.div>
+        </div>
+
+        {/* Hero Portrait Card Anchor positioned to the right of the Title */}
+        <div className="shrink-0 flex justify-center lg:justify-end">
           <a 
             href="#about"
-            className="hero-portrait-link block overflow-hidden rounded-[10px] border border-black/15 dark:border-white/15 shadow-2xl transition-all duration-300 hover:scale-[1.02] cursor-pointer group bg-[#e0ded6] dark:bg-[#1a1b22]"
-            style={{ width: 'clamp(200px, 18vw, 270px)', aspectRatio: '20 / 23' }}
+            className="hero-portrait-link block overflow-hidden rounded-[14px] border border-black/15 dark:border-white/15 shadow-2xl transition-all duration-300 hover:scale-[1.02] cursor-pointer group bg-[#e0ded6] dark:bg-[#1a1b22]"
+            style={{ width: 'clamp(200px, 19vw, 280px)', aspectRatio: '20 / 24' }}
             aria-label="About Firas Ben Yacoub"
           >
             <img 
@@ -100,25 +121,6 @@ export async function verifyAuditPayload(site) {
             />
           </a>
         </div>
-
-        {/* Subtitle Badge Row */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          className="mt-6 flex flex-wrap items-center gap-3 text-xs font-mono"
-        >
-          <span className="px-3 py-1 rounded-full bg-black text-white dark:bg-white dark:text-black font-bold flex items-center gap-1.5 shadow-sm">
-            <Sparkles size={12} className="text-yellow-400" />
-            Prompt Engineering &amp; AI Pipelines
-          </span>
-          <span className="px-3 py-1 rounded-full bg-[#dfdbd1] dark:bg-[#20222a] border border-black/5 dark:border-white/5 font-medium">
-            Freelance &amp; Workflow Automations
-          </span>
-          <span className="px-3 py-1 rounded-full bg-[#dfdbd1] dark:bg-[#20222a] border border-black/5 dark:border-white/5 font-medium">
-            Python &middot; Next.js &middot; MQL5 &middot; MCP
-          </span>
-        </motion.div>
       </div>
 
       {/* Hero Bottom Meta Bar */}

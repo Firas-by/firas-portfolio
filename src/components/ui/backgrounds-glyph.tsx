@@ -355,11 +355,32 @@ function GlyphBackgroundContent({
     if (!canvas || !container) return;
     const gl = canvas.getContext("webgl", {
       premultipliedAlpha: true,
-      preserveDrawingBuffer: true,
+      preserveDrawingBuffer: false,
       antialias: false,
     });
-    const renderer = gl ? createRenderer(gl) : null;
+    let renderer = gl ? createRenderer(gl) : null;
     if (!renderer) return;
+
+    let isContextLost = false;
+    const handleContextLost = (e: Event) => {
+      e.preventDefault();
+      isContextLost = true;
+    };
+    const handleContextRestored = () => {
+      isContextLost = false;
+      const newGl = canvas.getContext("webgl", {
+        premultipliedAlpha: true,
+        preserveDrawingBuffer: false,
+        antialias: false,
+      });
+      if (newGl) {
+        renderer = createRenderer(newGl);
+        resize();
+        draw(timeRef.current);
+      }
+    };
+    canvas.addEventListener("webglcontextlost", handleContextLost, false);
+    canvas.addEventListener("webglcontextrestored", handleContextRestored, false);
 
     let width = 0;
     let height = 0;
@@ -462,6 +483,8 @@ function GlyphBackgroundContent({
     observer.observe(container);
     return () => {
       observer.disconnect();
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
+      canvas.removeEventListener("webglcontextrestored", handleContextRestored);
       drawRef.current = () => {};
       resizeRef.current = () => {};
     };
@@ -491,6 +514,9 @@ function GlyphBackgroundContent({
     if (!interactive || reduce) return;
 
     const handleWindowPointerMove = (e: PointerEvent) => {
+      // Gate touch gestures so mobile touch-scrolling doesn't waste GPU cycles on hover trails
+      if (e.pointerType === "touch") return;
+
       const container = containerRef.current;
       if (!container) return;
       const rect = container.getBoundingClientRect();

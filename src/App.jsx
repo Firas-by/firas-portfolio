@@ -9,6 +9,7 @@ import Timeline from './components/Timeline';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import AskAI from './components/AskAI';
+import CommandPalette from './components/CommandPalette';
 import GlyphBackground from './components/ui/backgrounds-glyph';
 
 export default function App() {
@@ -77,8 +78,11 @@ export default function App() {
       {/* Brutalist Footer */}
       <Footer />
 
-      {/* AI Assistant Drawer */}
+      {/* AI Assistant Drawer (Client-Side RAG) */}
       <AskAI />
+
+      {/* Developer Terminal Command Palette (⌘K) */}
+      <CommandPalette isDark={isDark} setIsDark={setIsDark} />
     </div>
   );
 }

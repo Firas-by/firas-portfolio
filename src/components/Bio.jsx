@@ -71,7 +71,7 @@ export default function Bio() {
             <div>
               <span className="text-[#888] uppercase tracking-wider block mb-1 text-[10px]">Academic Degree</span>
               <span className="font-bold text-sm block">ISET Sidi Bouzid</span>
-              <span className="text-[#666] dark:text-[#aaa]">Licence Appliquée en Informatique · PFE Candidate</span>
+              <span className="text-[#666] dark:text-[#aaa]">Licence Appliquée en Informatique · Expected 2027 (PFE Candidate)</span>
             </div>
           </div>
         </motion.div>

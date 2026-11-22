@@ -137,8 +137,9 @@ export default function PortraitJourney() {
       const heroRect = heroLink.getBoundingClientRect();
       const bioRect = bioCard.getBoundingClientRect();
 
+      const vv = window.visualViewport;
       const viewportH = isMobileCoarse.matches
-        ? (stickyStage ? stickyStage.getBoundingClientRect().height : window.innerHeight)
+        ? (vv ? vv.height : (stickyStage ? stickyStage.getBoundingClientRect().height : window.innerHeight))
         : document.documentElement.clientHeight;
 
       // Vertical docking offset inside the sticky stage to center the bio card in viewport
@@ -189,6 +190,7 @@ export default function PortraitJourney() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('pageshow', recomputeGeometry);
     noPrefMotion.addEventListener('change', recomputeGeometry);
+    window.visualViewport?.addEventListener('resize', recomputeGeometry);
 
     recomputeGeometry();
     document.fonts.ready.then(recomputeGeometry);
@@ -201,6 +203,7 @@ export default function PortraitJourney() {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('pageshow', recomputeGeometry);
       noPrefMotion.removeEventListener('change', recomputeGeometry);
+      window.visualViewport?.removeEventListener('resize', recomputeGeometry);
       aboutSection.classList.remove('portrait-motion-ready', 'portrait-motion-active');
       document.body.classList.remove('portrait-motion-ready', 'portrait-motion-active');
     };
