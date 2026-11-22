@@ -130,7 +130,7 @@ export async function verifyAuditPayload(site) {
           <span className="text-xs font-mono text-[#66635c] dark:text-[#959086] hidden md:inline">FIRAS BEN YACOUB</span>
         </div>
         
-        <div className="hero-focus text-[#111111] dark:text-[#f0ede6]">
+        <div className="hero-focus text-[#111111] dark:text-[#f0ede6] text-xs sm:text-sm max-w-full overflow-hidden">
           <span className="terminal-text" data-running="true">
             <span aria-hidden="true">{'{{\u00a0'}</span>
             <span>/AI PIPELINES &amp; AUTOMATION</span>

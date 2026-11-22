@@ -127,7 +127,7 @@ export default function PortraitJourney() {
         animFrameId = 0;
       }
 
-      if (!noPrefMotion.matches) {
+      if (!noPrefMotion.matches || window.innerWidth < 1024) {
         aboutSection.classList.remove('portrait-motion-ready', 'portrait-motion-active');
         document.body.classList.remove('portrait-motion-ready', 'portrait-motion-active');
         return;

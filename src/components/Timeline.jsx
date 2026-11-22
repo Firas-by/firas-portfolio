@@ -86,9 +86,9 @@ export default function Timeline() {
           className="journey-roadmap"
           data-drawn={isInView ? "true" : "false"}
         >
-          {/* Exact Spline SVG Road from aswinpanengal.me */}
+          {/* Exact Spline SVG Road from aswinpanengal.me - Desktop only */}
           <svg 
-            className="journey-road" 
+            className="journey-road hidden lg:block" 
             viewBox="0 0 1180 455.8125" 
             preserveAspectRatio="none" 
             aria-hidden="true"

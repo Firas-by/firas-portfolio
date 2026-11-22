@@ -169,6 +169,26 @@ function FolderCard({ project, onOpenModal }) {
 export default function ProjectFolders() {
   const [activeModal, setActiveModal] = useState(null);
 
+  // Lock body scroll and handle Escape key when modal is open
+  useEffect(() => {
+    if (!activeModal) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActiveModal(null);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeModal]);
+
   const projects = [
     {
       id: 'traidify',
@@ -303,11 +323,21 @@ export default function ProjectFolders() {
 
       {/* Project Detail Modal */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#f5f3ec] dark:bg-[#15161c] text-[#121212] dark:text-[#f0ede6] rounded-3xl max-w-2xl w-full border border-black/15 dark:border-white/15 p-8 md:p-10 shadow-2xl relative">
+        <div 
+          onClick={() => setActiveModal(null)}
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeModal.title}
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[#f5f3ec] dark:bg-[#15161c] text-[#121212] dark:text-[#f0ede6] rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[88vh] sm:max-h-[85vh] overflow-y-auto overscroll-contain border border-black/15 dark:border-white/15 p-6 sm:p-8 md:p-10 shadow-2xl relative flex flex-col"
+          >
             <button 
               onClick={() => setActiveModal(null)}
-              className="absolute top-6 right-6 p-2 rounded-full border border-black/10 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+              aria-label="Close project modal"
+              className="sticky top-0 self-end -mr-2 -mt-2 sm:absolute sm:top-6 sm:right-6 p-2 rounded-full border border-black/10 dark:border-white/10 bg-[#f5f3ec]/95 dark:bg-[#15161c]/95 backdrop-blur-md hover:bg-black/10 dark:hover:bg-white/10 transition-colors z-30"
             >
               <X size={18} />
             </button>
@@ -320,10 +350,10 @@ export default function ProjectFolders() {
               </span>
             </div>
 
-            <h3 className="text-3xl md:text-4xl font-black tracking-tight mb-2">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight mb-2 pr-8 sm:pr-0">
               {activeModal.title}
             </h3>
-            <p className="text-sm font-medium text-[#555] dark:text-[#aaa] mb-6">
+            <p className="text-xs sm:text-sm font-medium text-[#555] dark:text-[#aaa] mb-6">
               {activeModal.subtitle}
             </p>
 
@@ -339,13 +369,14 @@ export default function ProjectFolders() {
                   <Cpu size={14} className="text-emerald-600 dark:text-emerald-400" />
                   <span>Dual-Process Topology &amp; IPC Architecture</span>
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 text-center">
                   <div className="p-3 rounded-lg bg-white dark:bg-[#1a1b22] border border-black/10 dark:border-white/10">
                     <span className="text-emerald-700 dark:text-emerald-400 font-bold block text-xs">Python Brain</span>
                     <span className="text-[10px] text-[#666] dark:text-[#aaa] block mt-1">LightGBM Signal Inference &middot; Monte Carlo Verification</span>
                   </div>
                   <div className="flex flex-col items-center justify-center p-2 rounded-lg bg-[#dfdbd1] dark:bg-[#20222a] border border-black/5 dark:border-white/5">
-                    <span className="font-bold text-[10px] text-black dark:text-white">&larr; ZeroMQ TCP &rarr;</span>
+                    <span className="font-bold text-[10px] text-black dark:text-white hidden sm:block">&larr; ZeroMQ TCP &rarr;</span>
+                    <span className="font-bold text-[10px] text-black dark:text-white sm:hidden block">&uarr; &darr; ZeroMQ TCP IPC</span>
                     <span className="text-[9px] text-[#666] dark:text-[#aaa] mt-0.5">&lt;0.1ms IPC &middot; 50ms Watchdog</span>
                   </div>
                   <div className="p-3 rounded-lg bg-white dark:bg-[#1a1b22] border border-black/10 dark:border-white/10">
@@ -356,7 +387,7 @@ export default function ProjectFolders() {
               </div>
             )}
 
-            <p className="text-base leading-relaxed text-[#333] dark:text-[#ccc] mb-6">
+            <p className="text-sm sm:text-base leading-relaxed text-[#333] dark:text-[#ccc] mb-6">
               {activeModal.description}
             </p>
 
@@ -371,7 +402,7 @@ export default function ProjectFolders() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-black/10 dark:border-white/10 font-mono text-xs">
+            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-black/10 dark:border-white/10 font-mono text-xs mt-auto">
               {activeModal.link ? (
                 <a 
                   href={activeModal.link}

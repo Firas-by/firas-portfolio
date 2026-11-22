@@ -182,7 +182,7 @@ export default function Navbar({ isDark, setIsDark }) {
             aria-modal="true"
             aria-label="Navigation Menu"
             tabIndex={-1}
-            className="bg-[#faf8f5] dark:bg-[#15161c] text-[#121212] dark:text-[#f0ede6] p-8 sm:p-12 md:p-14 rounded-3xl max-w-xl w-full border border-black/10 dark:border-white/10 shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[520px]"
+            className="bg-[#faf8f5] dark:bg-[#15161c] text-[#121212] dark:text-[#f0ede6] p-6 sm:p-10 md:p-14 rounded-3xl max-w-xl w-full border border-black/10 dark:border-white/10 shadow-2xl relative overflow-y-auto overscroll-contain flex flex-col justify-between max-h-[92vh] min-h-[460px] sm:min-h-[520px]"
           >
             {/* Top Bar with 'close' Text and Circular [X] Icon */}
             <div className="flex justify-end items-center mb-8">
