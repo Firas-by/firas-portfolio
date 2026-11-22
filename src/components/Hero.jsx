@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import DecryptedText from './DecryptedText';
-import { Sparkles, Terminal, ArrowDown } from 'lucide-react';
+import { Sparkles, Terminal } from 'lucide-react';
 
 export default function Hero() {
   const { scrollY } = useScroll();
@@ -127,17 +127,19 @@ export async function verifyAuditPayload(site) {
       </div>
 
       {/* Hero Bottom Meta Bar */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 text-xs font-mono z-10 border-t border-black/10 dark:border-white/10 pt-4">
-        <div className="font-bold text-base tracking-tight flex items-center gap-2">
-          <span>&copy;2026 FIRAS BEN YACOUB</span>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 z-10 border-t border-black/10 dark:border-white/10 pt-4">
+        <div className="font-bold text-base sm:text-lg tracking-tight flex items-center gap-3">
+          <span>&copy;2026</span>
+          <span className="text-xs font-mono text-[#66635c] dark:text-[#959086] hidden md:inline">FIRAS BEN YACOUB</span>
         </div>
         
-        <div className="flex items-center gap-4 text-[#66635c] dark:text-[#959086] uppercase tracking-wider">
-          <span className="hidden md:inline">{'{ /FULL-STACK ARCHITECTURE & APPLIED AI }'}</span>
-          <a href="#about" className="flex items-center gap-1 hover:text-black dark:hover:text-white transition-colors">
-            <span>Scroll</span>
-            <ArrowDown size={13} className="animate-bounce" />
-          </a>
+        <div className="hero-focus text-[#111111] dark:text-[#f0ede6]">
+          <span className="terminal-text" data-running="true">
+            <span aria-hidden="true">{'{{\u00a0'}</span>
+            <span>/AI &amp; FULL-STACK DEVELOPMENT</span>
+            <span className="terminal-caret" aria-hidden="true" />
+            <span aria-hidden="true">{'\u00a0}}'}</span>
+          </span>
         </div>
       </div>
     </motion.section>

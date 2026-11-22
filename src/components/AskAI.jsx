@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MessageSquare, X, Send, Bot, User, Sparkles, Trophy } from 'lucide-react';
 
 export default function AskAI() {
   const [open, setOpen] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
@@ -10,6 +11,15 @@ export default function AskAI() {
     }
   ]);
   const [input, setInput] = useState('');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setVisible(window.scrollY > 220);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const quickPrompts = [
     "Atlal Hackathon Win 🏆",
@@ -53,8 +63,12 @@ export default function AskAI() {
 
   return (
     <>
-      {/* Floating Pill Trigger */}
-      <div className="fixed bottom-6 right-6 z-40">
+      {/* Floating Pill Trigger (Hidden on initial hero, fades in on scroll) */}
+      <div 
+        className={`fixed bottom-6 right-6 z-40 transition-all duration-300 ${
+          visible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
+        }`}
+      >
         <button
           onClick={() => setOpen(!open)}
           className="flex items-center gap-2 bg-[#111111] text-[#f5f3ec] dark:bg-[#f0ede6] dark:text-[#111111] px-4 py-2.5 rounded-full shadow-2xl border border-white/10 font-mono text-xs font-bold tracking-tight hover:scale-105 transition-all duration-200"
