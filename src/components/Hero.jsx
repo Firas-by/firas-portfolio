@@ -90,6 +90,22 @@ export async function verifyAuditPayload(site) {
           </div>
         </motion.div>
 
+        {/* Centered Hero Portrait Card Anchor (3D Flight Launch Point) */}
+        <div className="relative my-6 flex justify-center">
+          <a 
+            href="#about"
+            className="hero-portrait-link block overflow-hidden rounded-[10px] border border-black/15 dark:border-white/15 shadow-2xl transition-all duration-300 hover:scale-[1.02] cursor-pointer group bg-[#e0ded6] dark:bg-[#1a1b22]"
+            style={{ width: 'clamp(200px, 18vw, 270px)', aspectRatio: '20 / 23' }}
+            aria-label="About Firas Ben Yacoub"
+          >
+            <img 
+              src="/firas.jpg" 
+              alt="Firas Ben Yacoub in black and white" 
+              className="w-full h-full object-cover object-[center_20%] filter contrast-[1.08] grayscale group-hover:grayscale-0 transition-all duration-500" 
+            />
+          </a>
+        </div>
+
         {/* Subtitle Badge Row */}
         <motion.div 
           initial={{ opacity: 0 }}

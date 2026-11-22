@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Trophy, ShieldCheck, Cpu, Code2 } from 'lucide-react';
+import PortraitJourney from './PortraitJourney';
 
 export default function Bio() {
   const cardRef = useRef(null);
@@ -25,9 +26,12 @@ export default function Bio() {
     <section 
       id="about" 
       data-sc-act="flow"
-      className="py-24 px-6 md:px-16 border-t border-black/10 dark:border-white/10"
+      className="relative py-24 px-6 md:px-16 border-t border-black/10 dark:border-white/10"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+      {/* 3D Flying Avatar Card from Hero to Bio */}
+      <PortraitJourney />
+
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center relative z-10">
         
         {/* Left Column: Greeting & Current Roles */}
         <motion.div 
@@ -89,7 +93,7 @@ export default function Bio() {
               transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
               transition: 'transform 0.15s ease-out'
             }}
-            className="relative group w-64 h-[22rem] sm:w-72 sm:h-96 rounded-2xl overflow-hidden bg-[#e0ded6] dark:bg-[#1a1b22] border-2 border-black/10 dark:border-white/10 shadow-xl cursor-pointer my-4 md:my-0"
+            className="bio-portrait relative group w-64 h-[22rem] sm:w-72 sm:h-96 rounded-2xl overflow-hidden bg-[#e0ded6] dark:bg-[#1a1b22] border-2 border-black/10 dark:border-white/10 shadow-xl cursor-pointer my-4 md:my-0"
           >
             {/* Real Photographic Portrait with 3D Parallax & Gradient Scrim */}
             <div className="absolute inset-0 select-none overflow-hidden">
