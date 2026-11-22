@@ -27,6 +27,7 @@ export default function Footer() {
               <a href="#projects" className="hover:text-white transition-colors">Projects</a>
               <a href="#experience" className="hover:text-white transition-colors">Experience</a>
               <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+              <a href="/Firas_Ben_Yacoub_Resume.pdf" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline">Resume (PDF)</a>
             </div>
           </div>
 
@@ -34,7 +35,7 @@ export default function Footer() {
             <span className="font-mono text-xs uppercase tracking-wider text-[#666] block">Connect</span>
             <div className="flex items-center gap-3">
               <a 
-                href="https://github.com/firasby" 
+                href="https://github.com/Firas-by" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all"

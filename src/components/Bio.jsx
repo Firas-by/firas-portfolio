@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Trophy, ShieldCheck, Cpu, Code2 } from 'lucide-react';
+import { ArrowUpRight, FileText, Trophy, ShieldCheck, Cpu, Code2 } from 'lucide-react';
 
 export default function Bio() {
   const cardRef = useRef(null);
@@ -136,13 +136,23 @@ export default function Bio() {
             I believe in evidence-gated engineering: no bloated frameworks, zero speculation, and systems I can defend line by line in production.
           </p>
 
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center gap-3">
             <a 
               href="#projects"
               className="inline-flex items-center gap-2 bg-[#111111] text-[#f5f3ec] dark:bg-[#f0ede6] dark:text-[#111111] px-6 py-3.5 rounded-full font-bold text-sm tracking-tight hover:scale-[1.03] transition-all duration-200 shadow-lg"
             >
               <span>Explore projects</span>
               <ArrowUpRight size={17} />
+            </a>
+
+            <a 
+              href="/Firas_Ben_Yacoub_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-transparent text-[#111111] dark:text-[#f0ede6] border border-black/20 dark:border-white/20 hover:border-black dark:hover:border-white px-5 py-3.5 rounded-full font-mono text-xs font-bold tracking-tight hover:scale-[1.03] transition-all duration-200"
+            >
+              <FileText size={15} />
+              <span>Resume PDF</span>
             </a>
           </div>
         </motion.div>

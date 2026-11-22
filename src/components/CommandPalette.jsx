@@ -41,7 +41,13 @@ export default function CommandPalette({ isDark, setIsDark }) {
     if (cmd === 'help') {
       newOutputs.push({
         type: 'system',
-        text: "Available commands:\n• whoami       : Candidate positioning and bio summary\n• projects     : List of 5 verified production systems\n• skills       : AI, Full-Stack, and Quant capabilities\n• traidify     : Inspect Sovereign Prime quant system\n• theme        : Toggle dark / light mode\n• contact      : Email, Phone, and LinkedIn links\n• architecture : Technical breakdown of this portfolio\n• clear        : Clear shell history\n• exit         : Close command palette"
+        text: "Available commands:\n• whoami       : Candidate positioning and bio summary\n• projects     : List of 5 verified production systems\n• skills       : AI, Full-Stack, and Quant capabilities\n• resume       : Open PDF resume in new tab\n• traidify     : Inspect Sovereign Prime quant system\n• theme        : Toggle dark / light mode\n• contact      : Email, Phone, and LinkedIn links\n• architecture : Technical breakdown of this portfolio\n• clear        : Clear shell history\n• exit         : Close command palette"
+      });
+    } else if (cmd === 'resume' || cmd === 'cv') {
+      window.open('/Firas_Ben_Yacoub_Resume.pdf', '_blank');
+      newOutputs.push({
+        type: 'system',
+        text: "Opening Firas_Ben_Yacoub_Resume.pdf in a new tab..."
       });
     } else if (cmd === 'whoami') {
       newOutputs.push({
@@ -157,7 +163,7 @@ export default function CommandPalette({ isDark, setIsDark }) {
 
             {/* Quick Action Chips */}
             <div className="px-4 py-2 bg-[#0e0f14] border-t border-white/5 flex gap-2 overflow-x-auto text-[10px]">
-              {['whoami', 'projects', 'skills', 'traidify', 'architecture', 'theme', 'help'].map(c => (
+              {['whoami', 'projects', 'resume', 'skills', 'traidify', 'architecture', 'theme', 'help'].map(c => (
                 <button
                   key={c}
                   onClick={() => runCommand(c)}

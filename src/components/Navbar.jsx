@@ -246,7 +246,15 @@ export default function Navbar({ isDark, setIsDark }) {
                 <NavPieceText>Freelance</NavPieceText>
               </a>
               <a 
-                href="https://github.com/firasby"
+                href="/Firas_Ben_Yacoub_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer" 
+                className="hover:text-black dark:hover:text-white transition-colors font-bold text-emerald-700 dark:text-emerald-400"
+              >
+                <NavPieceText>Resume (PDF)</NavPieceText>
+              </a>
+              <a 
+                href="https://github.com/Firas-by"
                 target="_blank"
                 rel="noopener noreferrer" 
                 className="hover:text-black dark:hover:text-white transition-colors"
@@ -266,7 +274,7 @@ export default function Navbar({ isDark, setIsDark }) {
 
               <div className="flex items-center gap-2">
                 <a 
-                  href="https://github.com/firasby" 
+                  href="https://github.com/Firas-by" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="nav-menu-piece w-9 h-9 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition-colors"

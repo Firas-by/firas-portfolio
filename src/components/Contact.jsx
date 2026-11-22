@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, Mail, Phone, MapPin, Send, CheckCircle2, FileText } from 'lucide-react';
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -51,6 +51,17 @@ export default function Contact() {
             >
               <Phone size={16} />
               <span className="font-bold">+216 99 995 260</span>
+              <ArrowUpRight size={14} className="ml-auto" />
+            </a>
+
+            <a 
+              href="/Firas_Ben_Yacoub_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3.5 rounded-xl bg-[#ece8df] dark:bg-[#15161c] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+            >
+              <FileText size={16} />
+              <span className="font-bold">Curriculum Vitae (PDF)</span>
               <ArrowUpRight size={14} className="ml-auto" />
             </a>
 
