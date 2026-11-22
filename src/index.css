@@ -391,7 +391,7 @@ body {
   filter: grayscale(1) contrast(1.08);
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+@media (prefers-reduced-motion: no-preference) {
   .portrait-motion-ready .portrait-journey {
     visibility: hidden;
     display: block;

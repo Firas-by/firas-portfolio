@@ -43,17 +43,18 @@ export default function PortraitJourney() {
       const currentDeltaY = deltaY * (1 - smoothProgress);
 
       // 2. 3D Arc Elevation (Z-Lift toward the viewer)
-      // Card lifts smoothly toward the screen by up to 130px at mid-flight
+      // Card lifts smoothly toward the screen (130px on desktop, 30px on mobile to avoid blocking layout)
       const arcFactor = Math.sin(smoothProgress * Math.PI);
-      const liftZ = arcFactor * 130;
+      const isMobileScreen = window.innerWidth < 768;
+      const liftZ = arcFactor * (isMobileScreen ? 30 : 130);
 
       // 3. Smooth Sinusoidal 180° Flip (Zero jerk on start & landing)
       const flipFactor = 0.5 * (1 - Math.cos(smoothProgress * Math.PI));
       const currentRotateY = 180 * flipFactor;
 
       // 4. Dynamic Aerodynamic Pitch & Roll Banking
-      // Tilts backwards slightly (-11deg) during ascent, levels out cleanly on touchdown
-      const pitchX = -11 * arcFactor;
+      // Tilts backwards slightly during ascent, levels out cleanly on touchdown
+      const pitchX = (isMobileScreen ? -6 : -11) * arcFactor;
       // Subtle bank into the lateral trajectory
       const rollZ = (deltaX !== 0 ? (deltaX > 0 ? -5 : 5) : 0) * arcFactor;
 
@@ -127,7 +128,7 @@ export default function PortraitJourney() {
         animFrameId = 0;
       }
 
-      if (!noPrefMotion.matches || window.innerWidth < 1024) {
+      if (!noPrefMotion.matches) {
         aboutSection.classList.remove('portrait-motion-ready', 'portrait-motion-active');
         document.body.classList.remove('portrait-motion-ready', 'portrait-motion-active');
         return;

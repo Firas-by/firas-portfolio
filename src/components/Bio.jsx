@@ -27,7 +27,7 @@ export default function Bio() {
       data-sc-act="flow"
       className="biography relative py-24 px-6 md:px-16 border-t border-black/10 dark:border-white/10"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center relative z-10">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center relative z-10">
         
         {/* Left Column: Greeting & Current Roles */}
         <motion.div 
@@ -35,21 +35,22 @@ export default function Bio() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7 }}
-          className="md:col-span-4 flex flex-col justify-center space-y-8"
+          className="md:col-span-4 flex flex-col justify-center space-y-6 md:space-y-8 order-1"
         >
           <div>
-            <h2 className="text-5xl sm:text-6xl font-black tracking-tight leading-none text-[#111111] dark:text-[#f0ede6]">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-none text-[#111111] dark:text-[#f0ede6]">
               Hi, I'm <br />
               <span className="underline decoration-wavy decoration-black/20 dark:decoration-white/20 underline-offset-8">
                 Firas.
               </span>
             </h2>
-            <p className="mt-4 text-xl font-medium text-[#444] dark:text-[#bbb]">
+            <p className="mt-4 text-lg sm:text-xl font-medium text-[#444] dark:text-[#bbb]">
               Applied AI &amp; Automation Developer · PFE Candidate
             </p>
           </div>
 
-          <div className="space-y-4 pt-4 border-t border-black/10 dark:border-white/10 font-mono text-xs">
+          {/* Desktop Roles list */}
+          <div className="hidden md:block space-y-4 pt-4 border-t border-black/10 dark:border-white/10 font-mono text-xs">
             <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">
               <span className="text-[#888] uppercase tracking-wider block mb-1 text-[10px]">Industry Internship</span>
               <span className="font-bold text-sm block">Olumya Technologie</span>
@@ -76,8 +77,8 @@ export default function Bio() {
           </div>
         </motion.div>
 
-        {/* Center Column: Interactive 3D Parallax Tilt Avatar Card */}
-        <div className="md:col-span-4 flex justify-center perspective-[1000px]">
+        {/* Center Column: Interactive 3D Parallax Tilt Avatar Card (Mobile Order 2: lands right under Greeting) */}
+        <div className="md:col-span-4 flex justify-center perspective-[1000px] order-2 my-2 md:my-0">
           <div 
             ref={cardRef}
             onMouseMove={handleMouseMove}
@@ -86,7 +87,7 @@ export default function Bio() {
               transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
               transition: 'transform 0.15s ease-out'
             }}
-            className="bio-portrait relative group w-64 h-[22rem] sm:w-72 sm:h-96 rounded-2xl overflow-hidden bg-[#e0ded6] dark:bg-[#1a1b22] border-2 border-black/10 dark:border-white/10 shadow-xl cursor-pointer my-4 md:my-0"
+            className="bio-portrait relative group w-60 h-[20rem] sm:w-68 sm:h-[23rem] md:w-72 md:h-96 rounded-2xl overflow-hidden bg-[#e0ded6] dark:bg-[#1a1b22] border-2 border-black/10 dark:border-white/10 shadow-xl cursor-pointer"
           >
             {/* Real Photographic Portrait with 3D Parallax & Gradient Scrim */}
             <div className="absolute inset-0 select-none overflow-hidden">
@@ -120,13 +121,40 @@ export default function Bio() {
           </div>
         </div>
 
-        {/* Right Column: Narrative & Primary CTA */}
+        {/* Mobile Roles List (Order 3: flows naturally beneath the landed avatar) */}
+        <div className="block md:hidden order-3 space-y-4 pt-4 border-t border-black/10 dark:border-white/10 font-mono text-xs">
+          <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">
+            <span className="text-[#888] uppercase tracking-wider block mb-1 text-[10px]">Industry Internship</span>
+            <span className="font-bold text-sm block">Olumya Technologie</span>
+            <span className="text-[#666] dark:text-[#aaa]">Web &amp; AI Development Intern · Internal Tools</span>
+          </div>
+
+          <div>
+            <span className="text-[#888] uppercase tracking-wider block mb-1 text-[10px]">Freelance Delivery</span>
+            <span className="font-bold text-sm block">Independent Developer</span>
+            <span className="text-[#666] dark:text-[#aaa]">Client Web Apps &middot; Lamset Anaga, Atelier Rana</span>
+          </div>
+
+          <div>
+            <span className="text-[#888] uppercase tracking-wider block mb-1 text-[10px]">Contractor Role</span>
+            <span className="font-bold text-sm block">OneForma by Centific</span>
+            <span className="text-[#666] dark:text-[#aaa]">AI Code &amp; Reasoning Evaluation (2,000+ Audits)</span>
+          </div>
+
+          <div>
+            <span className="text-[#888] uppercase tracking-wider block mb-1 text-[10px]">Academic Degree</span>
+            <span className="font-bold text-sm block">ISET Sidi Bouzid</span>
+            <span className="text-[#666] dark:text-[#aaa]">Licence Appliquée en Informatique · Expected 2027 (PFE Candidate)</span>
+          </div>
+        </div>
+
+        {/* Right Column: Narrative & Primary CTA (Order 4 on mobile, Order 3 on desktop) */}
         <motion.div 
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7 }}
-          className="md:col-span-4 flex flex-col justify-center space-y-6"
+          className="md:col-span-4 flex flex-col justify-center space-y-6 order-4 md:order-3"
         >
           <p className="text-lg md:text-xl font-normal leading-relaxed text-[#333] dark:text-[#ccc]">
             I build <strong>prompt engineering pipelines, agentic workflows, and practical automations</strong>. While finishing my Computer Science degree, I freelance building high-performance web applications and engineer quantitative trading systems with Python and MQL5.
