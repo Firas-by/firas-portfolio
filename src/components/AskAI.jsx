@@ -111,6 +111,13 @@ export default function AskAI() {
   ]);
   const [input, setInput] = useState('');
   const chatBottomRef = useRef(null);
+  const timeoutRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -147,7 +154,8 @@ export default function AskAI() {
     const { chunk, score } = retrieveRAGContext(query);
     setActiveRetrieval({ query, chunk, score, timestamp: new Date().toLocaleTimeString() });
 
-    setTimeout(() => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    timeoutRef.current = setTimeout(() => {
       const botResponse = {
         sender: 'bot',
         text: chunk.content,

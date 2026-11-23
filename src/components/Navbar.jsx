@@ -141,9 +141,18 @@ export default function Navbar({ isDark, setIsDark }) {
           ref={pillRef}
           className="flex items-center gap-3 bg-[#111111] text-[#f5f3ec] dark:bg-[#18191f] dark:text-[#f0ede6] px-5 py-2.5 rounded-full shadow-2xl border border-white/10 backdrop-blur-md transition-all duration-300 hover:scale-[1.02]"
         >
-          <a href="#" className="flex items-center gap-2 font-bold text-sm tracking-tight px-1 hover:text-white group">
+          <a href="#hero" aria-label="Firas Ben Yacoub - Return to top" className="flex items-center gap-2 font-bold text-sm tracking-tight px-1 hover:text-white group">
             <div className="w-6 h-6 rounded-full overflow-hidden border border-white/30 shrink-0 shadow-sm">
-              <img src="/avatar.jpg" alt="Firas" className="w-full h-full object-cover" />
+              <picture>
+                <source srcSet="/avatar.webp" type="image/webp" />
+                <img 
+                  src="/avatar.jpg" 
+                  alt="Firas Ben Yacoub avatar" 
+                  width="24"
+                  height="24"
+                  className="w-full h-full object-cover" 
+                />
+              </picture>
             </div>
             <span>Firas</span>
           </a>

@@ -13,7 +13,7 @@ export default function Footer() {
         {/* Top Tier: Identity & Navigation Matrix */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-5 space-y-3">
-            <h3 className="text-3xl font-black tracking-tight">Firas Ben Yacoub</h3>
+            <p className="text-3xl font-black tracking-tight">Firas Ben Yacoub</p>
             <p className="text-xs font-mono text-[#888] max-w-sm leading-relaxed">
               Applied AI &amp; Automation Developer specializing in prompt engineering pipelines, high-performance web applications, and algorithmic trading systems.
             </p>

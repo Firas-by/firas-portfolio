@@ -62,28 +62,31 @@ export async function verifyAuditPayload(site) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="text-[12vw] sm:text-[10vw] lg:text-[7.8vw] font-black tracking-tighter leading-[0.88] uppercase select-none text-[#111111] dark:text-[#f0ede6]">
-              <div className="flex items-baseline">
-                <span className="text-[#888] font-normal mr-2">&lt;</span>
-                <DecryptedText 
-                  text="APPLIED AI" 
-                  speed={35}
-                  maxIterations={12}
-                  className="tracking-tighter" 
-                  animateOn="hover"
-                />
-              </div>
-              <div className="flex items-baseline">
-                <DecryptedText 
-                  text="DEVELOPER" 
-                  speed={40}
-                  maxIterations={14}
-                  className="tracking-tighter" 
-                  animateOn="hover"
-                />
-                <span className="text-[#888] font-normal ml-2">/&gt;</span>
-              </div>
-            </div>
+            <h1 className="text-[12vw] sm:text-[10vw] lg:text-[7.8vw] font-black tracking-tighter leading-[0.88] uppercase select-none text-[#111111] dark:text-[#f0ede6]">
+              <span className="sr-only">Firas Ben Yacoub — Applied AI &amp; Automation Developer</span>
+              <span aria-hidden="true" className="block">
+                <span className="flex items-baseline">
+                  <span className="text-[#888] font-normal mr-2">&lt;</span>
+                  <DecryptedText 
+                    text="APPLIED AI" 
+                    speed={35}
+                    maxIterations={12}
+                    className="tracking-tighter" 
+                    animateOn="hover"
+                  />
+                </span>
+                <span className="flex items-baseline">
+                  <DecryptedText 
+                    text="DEVELOPER" 
+                    speed={40}
+                    maxIterations={14}
+                    className="tracking-tighter" 
+                    animateOn="hover"
+                  />
+                  <span className="text-[#888] font-normal ml-2">/&gt;</span>
+                </span>
+              </span>
+            </h1>
           </motion.div>
 
           {/* Subtitle Badge Row */}
@@ -112,13 +115,20 @@ export async function verifyAuditPayload(site) {
             href="#about"
             className="hero-portrait-link block overflow-hidden rounded-[14px] border border-black/15 dark:border-white/15 shadow-2xl transition-all duration-300 hover:scale-[1.02] cursor-pointer group bg-[#e0ded6] dark:bg-[#1a1b22]"
             style={{ width: 'clamp(200px, 19vw, 280px)', aspectRatio: '20 / 24' }}
-            aria-label="About Firas Ben Yacoub"
+            aria-label="About Firas Ben Yacoub — Navigate to biography"
           >
-            <img 
-              src="/firas.jpg" 
-              alt="Firas Ben Yacoub in black and white" 
-              className="w-full h-full object-cover object-[center_20%] filter contrast-[1.08] grayscale group-hover:grayscale-0 transition-all duration-500" 
-            />
+            <picture>
+              <source srcSet="/firas.webp" type="image/webp" />
+              <img 
+                src="/firas.jpg" 
+                alt="Portrait of Firas Ben Yacoub — Applied AI &amp; Automation Developer" 
+                width="280"
+                height="336"
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-full object-cover object-[center_20%] filter contrast-[1.08] grayscale group-hover:grayscale-0 transition-all duration-500" 
+              />
+            </picture>
           </a>
         </div>
       </div>

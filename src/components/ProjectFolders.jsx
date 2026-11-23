@@ -3,6 +3,7 @@ import { ArrowUpRight, Folder, FileCode, CheckCircle2, ExternalLink, X, Sparkles
 
 function FolderCard({ project, onOpenModal }) {
   const cardRef = useRef(null);
+  const rafRef = useRef(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
 
@@ -28,17 +29,23 @@ function FolderCard({ project, onOpenModal }) {
     return () => {
       observer.disconnect();
       if (peekTimeout) clearTimeout(peekTimeout);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, []);
 
+  // ponytail: rAF frame-throttling avoids unthrottled 60-120fps state updates during mouse move
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
     const y = (e.clientY - rect.top) / rect.height - 0.5; // -0.5 to 0.5
-    setTilt({ x, y });
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      setTilt({ x, y });
+    });
   };
 
   const handleMouseLeave = () => {
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
     setHovered(false);
     setTilt({ x: 0, y: 0 });
   };
@@ -121,7 +128,7 @@ function FolderCard({ project, onOpenModal }) {
         </div>
         <div className="font-mono text-[9px] text-[#777] dark:text-[#aaa] truncate pt-2 border-t border-black/5 dark:border-white/5 flex items-center gap-1">
           <CheckCircle2 size={10} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
-          <span dangerouslySetInnerHTML={{ __html: project.metrics }} />
+          <span>{project.metrics}</span>
         </div>
       </div>
 
@@ -166,6 +173,86 @@ function FolderCard({ project, onOpenModal }) {
   );
 }
 
+// ponytail: hoisted static project specifications outside component function to avoid repeated allocations
+const PROJECTS = [
+  {
+    id: 'traidify',
+    title: 'TrAIdify / Sovereign',
+    category: 'Algorithmic Trading & Risk Control',
+    subtitle: 'Dual-Process Python & MQL5 Execution System',
+    tag: 'Quant Risk Engine',
+    metrics: 'ZeroMQ TCP IPC · Hard 1% Loss Cap · 50ms Watchdog · MetaTrader 5',
+    description: 'Personal quantitative trading platform engineered for gold (XAUUSD). Decouples computational strategy analysis (Python brain) from rapid execution (MQL5 on MetaTrader 5) via sub-millisecond ZeroMQ TCP IPC. Features an automated daily drawdown circuit breaker, strict 1% risk position sizing, and Monte Carlo trade verification.',
+    tech: ['Python', 'MQL5', 'MetaTrader 5', 'ZeroMQ', 'Statistical Modeling', 'Risk Controls'],
+    folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
+    tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
+    frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
+    link: 'https://github.com/Firas-by/Traidify-Sovereign',
+    demo: null
+  },
+  {
+    id: 'ai-pipelines',
+    title: 'AI Pipelines & Automations',
+    category: 'Applied AI & Prompt Engineering',
+    subtitle: 'Agentic Workflows, MCP Tooling & Reasoning Auditing',
+    tag: 'Applied AI Workflows',
+    metrics: '2,000+ Reasoning Audits · Model Context Protocol · Stealth Scrapers',
+    description: 'Production prompt engineering and agentic automation pipelines. Built custom multi-source research agents using MCP servers, audited 2,000+ multi-turn code reasoning samples with 98%+ guideline consistency, and automated end-to-end data workflows without expensive third-party APIs.',
+    tech: ['Prompt Engineering', 'MCP Protocol', 'Claude API', 'Python', 'Agentic Automation'],
+    folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
+    tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
+    frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
+    link: 'https://github.com/Firas-by',
+    demo: null
+  },
+  {
+    id: 'freelance-web',
+    title: 'Client Web Apps',
+    category: 'Freelance Production Delivery',
+    subtitle: 'Lamset Anaga & Atelier Rana E-Commerce Platforms',
+    tag: 'Freelance Production',
+    metrics: 'Locked 60 FPS · <1.2 MB Asset Budget · Solo Production Delivery',
+    description: 'Production web applications engineered and shipped for independent luxury and artisan clients. Shipped custom responsive product catalogs, optimized WebGL shaders, fluid scroll-driven animations, and lightweight mobile-first architectures.',
+    tech: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion', 'WebGL / Three.js'],
+    folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
+    tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
+    frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
+    link: null,
+    note: 'Client Production (Private Repositories)',
+    demo: null
+  },
+  {
+    id: 'tunibill',
+    title: 'TuniBill',
+    category: 'Compliance & Distributed Systems',
+    subtitle: 'Tunisian Elfatoora (TEIF v1.0) Standard Engine',
+    tag: 'Compliance Engine',
+    metrics: '1,000+ Permutations · 100% Hash Invariant · <15ms Latency',
+    description: 'National electronic invoicing prototype enforcing XML schema validation, canonicalization (C14N), arithmetic reconciliation on VAT and fiscal stamps, and deterministic SHA-256 hash output under high load.',
+    tech: ['React', 'TypeScript', 'Node.js', 'C14N XML', 'SHA-256', 'Tailwind'],
+    folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
+    tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
+    frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
+    link: 'https://github.com/Firas-by/TuniBill',
+    demo: null
+  },
+  {
+    id: 'atlal',
+    title: 'Project Atlal (أطلال)',
+    category: 'Mobile 3D & AI Heritage',
+    subtitle: '3D Monument Viewer & Historical Exploration',
+    tag: 'Hackathon 1st Place',
+    metrics: '1st Place Sidi Bouzid · Impeller 3D Engine · Draco/KTX2 <5MB · MapLibre GL',
+    description: '1st Place Hackathon-winning platform reviving Tunisia\'s overlooked archaeological heritage. Combines real-time MapLibre GL geofencing with high-fidelity Impeller 3D monument rendering (<5MB compressed Draco/KTX2 Blender pipeline) and historical RAG exploration served via Supabase Edge Functions.',
+    tech: ['Flutter', 'MapLibre GL', 'Blender / 3D', 'Draco / KTX2', 'RAG / Vector', 'Supabase'],
+    folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
+    tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
+    frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
+    link: 'https://github.com/Firas-by',
+    demo: null
+  }
+];
+
 export default function ProjectFolders() {
   const [activeModal, setActiveModal] = useState(null);
 
@@ -188,85 +275,6 @@ export default function ProjectFolders() {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [activeModal]);
-
-  const projects = [
-    {
-      id: 'traidify',
-      title: 'TrAIdify / Sovereign',
-      category: 'Algorithmic Trading & Risk Control',
-      subtitle: 'Dual-Process Python & MQL5 Execution System',
-      tag: 'Quant Risk Engine',
-      metrics: 'ZeroMQ TCP IPC &middot; Hard 1% Loss Cap &middot; 50ms Watchdog &middot; MetaTrader 5',
-      description: 'Personal quantitative trading platform engineered for gold (XAUUSD). Decouples computational strategy analysis (Python brain) from rapid execution (MQL5 on MetaTrader 5) via sub-millisecond ZeroMQ TCP IPC. Features an automated daily drawdown circuit breaker, strict 1% risk position sizing, and Monte Carlo trade verification.',
-      tech: ['Python', 'MQL5', 'MetaTrader 5', 'ZeroMQ', 'Statistical Modeling', 'Risk Controls'],
-      folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
-      tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
-      frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
-      link: 'https://github.com/Firas-by/Traidify-Sovereign',
-      demo: null
-    },
-    {
-      id: 'ai-pipelines',
-      title: 'AI Pipelines & Automations',
-      category: 'Applied AI & Prompt Engineering',
-      subtitle: 'Agentic Workflows, MCP Tooling & Reasoning Auditing',
-      tag: 'Applied AI Workflows',
-      metrics: '2,000+ Reasoning Audits &middot; Model Context Protocol &middot; Stealth Scrapers',
-      description: 'Production prompt engineering and agentic automation pipelines. Built custom multi-source research agents using MCP servers, audited 2,000+ multi-turn code reasoning samples with 98%+ guideline consistency, and automated end-to-end data workflows without expensive third-party APIs.',
-      tech: ['Prompt Engineering', 'MCP Protocol', 'Claude API', 'Python', 'Agentic Automation'],
-      folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
-      tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
-      frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
-      link: 'https://github.com/Firas-by',
-      demo: null
-    },
-    {
-      id: 'freelance-web',
-      title: 'Client Web Apps',
-      category: 'Freelance Production Delivery',
-      subtitle: 'Lamset Anaga & Atelier Rana E-Commerce Platforms',
-      tag: 'Freelance Production',
-      metrics: 'Locked 60 FPS &middot; &lt;1.2 MB Asset Budget &middot; Solo Production Delivery',
-      description: 'Production web applications engineered and shipped for independent luxury and artisan clients. Shipped custom responsive product catalogs, optimized WebGL shaders, fluid scroll-driven animations, and lightweight mobile-first architectures.',
-      tech: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion', 'WebGL / Three.js'],
-      folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
-      tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
-      frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
-      link: null,
-      note: 'Client Production (Private Repositories)',
-      demo: null
-    },
-    {
-      id: 'tunibill',
-      title: 'TuniBill',
-      category: 'Compliance & Distributed Systems',
-      subtitle: 'Tunisian Elfatoora (TEIF v1.0) Standard Engine',
-      tag: 'Compliance Engine',
-      metrics: '1,000+ Permutations &middot; 100% Hash Invariant &middot; &lt;15ms Latency',
-      description: 'National electronic invoicing prototype enforcing XML schema validation, canonicalization (C14N), arithmetic reconciliation on VAT and fiscal stamps, and deterministic SHA-256 hash output under high load.',
-      tech: ['React', 'TypeScript', 'Node.js', 'C14N XML', 'SHA-256', 'Tailwind'],
-      folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
-      tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
-      frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
-      link: 'https://github.com/Firas-by/TuniBill',
-      demo: null
-    },
-    {
-      id: 'atlal',
-      title: 'Project Atlal (أطلال)',
-      category: 'Mobile 3D & AI Heritage',
-      subtitle: '3D Monument Viewer & Historical Exploration',
-      tag: 'Hackathon 1st Place',
-      metrics: '1st Place Sidi Bouzid &middot; Impeller 3D Engine &middot; Draco/KTX2 &lt;5MB &middot; MapLibre GL',
-      description: '1st Place Hackathon-winning platform reviving Tunisia\'s overlooked archaeological heritage. Combines real-time MapLibre GL geofencing with high-fidelity Impeller 3D monument rendering (<5MB compressed Draco/KTX2 Blender pipeline) and historical RAG exploration served via Supabase Edge Functions.',
-      tech: ['Flutter', 'MapLibre GL', 'Blender / 3D', 'Draco / KTX2', 'RAG / Vector', 'Supabase'],
-      folderColor: 'bg-[#e5e1d6] dark:bg-[#1f2029]',
-      tabColor: 'bg-[#d8d3c5] dark:bg-[#181922]',
-      frontColor: 'bg-[#f0ebe0] dark:bg-[#252733]',
-      link: 'https://github.com/Firas-by',
-      demo: null
-    }
-  ];
 
   return (
     <section 
@@ -293,7 +301,7 @@ export default function ProjectFolders() {
           </div>
 
           <a 
-            href="https://github.com/firasby" 
+            href="https://github.com/Firas-by" 
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#111] dark:text-[#f0ede6] hover:underline"
@@ -307,15 +315,15 @@ export default function ProjectFolders() {
         <div className="space-y-8">
           {/* Top Row: TrAIdify (Quant Trading) & AI Pipelines */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <FolderCard project={projects[0]} onOpenModal={setActiveModal} />
-            <FolderCard project={projects[1]} onOpenModal={setActiveModal} />
+            <FolderCard project={PROJECTS[0]} onOpenModal={setActiveModal} />
+            <FolderCard project={PROJECTS[1]} onOpenModal={setActiveModal} />
           </div>
 
           {/* Bottom Row: Client Web Apps, TuniBill, and Atlal */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <FolderCard project={projects[2]} onOpenModal={setActiveModal} />
-            <FolderCard project={projects[3]} onOpenModal={setActiveModal} />
-            <FolderCard project={projects[4]} onOpenModal={setActiveModal} />
+            <FolderCard project={PROJECTS[2]} onOpenModal={setActiveModal} />
+            <FolderCard project={PROJECTS[3]} onOpenModal={setActiveModal} />
+            <FolderCard project={PROJECTS[4]} onOpenModal={setActiveModal} />
           </div>
         </div>
 
@@ -359,7 +367,7 @@ export default function ProjectFolders() {
 
             <div className="p-4 rounded-xl border font-mono text-xs leading-relaxed mb-6 bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10">
               <span className="font-bold block text-black dark:text-white mb-1">Architectural Verification Metric:</span>
-              <span dangerouslySetInnerHTML={{ __html: activeModal.metrics }} />
+              <span>{activeModal.metrics}</span>
             </div>
 
             {/* Sovereign Topology & IPC Diagram */}

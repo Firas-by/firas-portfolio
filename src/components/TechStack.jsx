@@ -1,63 +1,64 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+// ponytail: hoisted static data outside component function to avoid repeated allocations on re-renders
+const STACK_CATEGORIES = [
+  {
+    id: 'ai',
+    title: 'Prompt Engineering & AI Pipelines',
+    subtitle: 'Agentic workflows, prompt evaluation & MCP architecture',
+    skills: [
+      { name: 'Prompt Engineering', highlight: true, note: 'Chain-of-Thought, Few-Shot & Evals' },
+      { name: 'Model Context Protocol (MCP)', highlight: true, note: 'Tooling & Agent Architecture' },
+      { name: 'Claude API', highlight: true, note: 'Frontier LLM Integration' },
+      { name: 'Agentic Workflows', highlight: true, note: 'Autonomous Multi-Step Pipelines' },
+      { name: 'Subagents Architecture', highlight: true, note: 'Multi-Agent Task Routing' },
+      { name: 'Reasoning & Code Auditing', highlight: true, note: '2,000+ Multi-Turn Annotations' },
+      { name: 'RAG Architecture', highlight: false, note: 'Vector Embeddings & Retrieval' },
+      { name: 'Antigravity AI Agent', highlight: false, note: 'Autonomous Terminal Workflows' }
+    ]
+  },
+  {
+    id: 'frontend',
+    title: 'Full-Stack Web & Client Delivery',
+    subtitle: 'Modern reactive interfaces, API integrations & freelance web apps',
+    skills: [
+      { name: 'React', highlight: true, note: 'Component Architecture & State' },
+      { name: 'Next.js', highlight: true, note: 'App Router & Production Delivery' },
+      { name: 'TypeScript', highlight: true, note: 'Strict Type Systems' },
+      { name: 'JavaScript (ES6+)', highlight: false, note: 'Async Primitives & DOM' },
+      { name: 'Python', highlight: true, note: 'Automations & Data Pipelines' },
+      { name: 'Tailwind CSS', highlight: true, note: 'Modern Responsive Design' },
+      { name: 'WebGL / Three.js', highlight: true, note: 'Interactive Shaders & 3D' },
+      { name: 'Framer Motion', highlight: false, note: 'Spring Physics & Choreography' },
+      { name: 'Node.js', highlight: false, note: 'Event-driven Services' },
+      { name: 'Flutter & Dart', highlight: false, note: 'Cross-Platform Mobile (Atlal)' }
+    ]
+  },
+  {
+    id: 'infra',
+    title: 'Quant Systems, Data & Infra',
+    subtitle: 'Algorithmic trading risk controls, IPC, databases & containerization',
+    skills: [
+      { name: 'MQL5 / MetaTrader 5', highlight: true, note: 'Algorithmic Execution Engine' },
+      { name: 'ZeroMQ TCP IPC', highlight: true, note: '<0.1ms Inter-Process Bus' },
+      { name: 'Quant Risk Controls', highlight: true, note: 'Hard 1% Caps & Circuit Breakers' },
+      { name: 'PostgreSQL & SQL', highlight: true, note: 'Relational Schemas & Queries' },
+      { name: 'Docker', highlight: false, note: 'Containerization & Environments' },
+      { name: 'Git & GitHub', highlight: true, note: 'Version Control & Workflows' },
+      { name: 'XML / C14N', highlight: false, note: 'Tunisian TEIF Invoice Standard' },
+      { name: 'Linux / Bash', highlight: false, note: 'Automation Scripts & CLI' },
+      { name: 'MapLibre GL', highlight: false, note: 'Vector Geospatial Mapping' }
+    ]
+  }
+];
+
 export default function TechStack() {
   const [activeTab, setActiveTab] = useState('all');
 
-  const stackCategories = [
-    {
-      id: 'ai',
-      title: 'Prompt Engineering & AI Pipelines',
-      subtitle: 'Agentic workflows, prompt evaluation & MCP architecture',
-      skills: [
-        { name: 'Prompt Engineering', highlight: true, note: 'Chain-of-Thought, Few-Shot & Evals' },
-        { name: 'Model Context Protocol (MCP)', highlight: true, note: 'Tooling & Agent Architecture' },
-        { name: 'Claude API', highlight: true, note: 'Frontier LLM Integration' },
-        { name: 'Agentic Workflows', highlight: true, note: 'Autonomous Multi-Step Pipelines' },
-        { name: 'Subagents Architecture', highlight: true, note: 'Multi-Agent Task Routing' },
-        { name: 'Reasoning & Code Auditing', highlight: true, note: '2,000+ Multi-Turn Annotations' },
-        { name: 'RAG Architecture', highlight: false, note: 'Vector Embeddings & Retrieval' },
-        { name: 'Antigravity AI Agent', highlight: false, note: 'Autonomous Terminal Workflows' }
-      ]
-    },
-    {
-      id: 'frontend',
-      title: 'Full-Stack Web & Client Delivery',
-      subtitle: 'Modern reactive interfaces, API integrations & freelance web apps',
-      skills: [
-        { name: 'React', highlight: true, note: 'Component Architecture & State' },
-        { name: 'Next.js', highlight: true, note: 'App Router & Production Delivery' },
-        { name: 'TypeScript', highlight: true, note: 'Strict Type Systems' },
-        { name: 'JavaScript (ES6+)', highlight: false, note: 'Async Primitives & DOM' },
-        { name: 'Python', highlight: true, note: 'Automations & Data Pipelines' },
-        { name: 'Tailwind CSS', highlight: true, note: 'Modern Responsive Design' },
-        { name: 'WebGL / Three.js', highlight: true, note: 'Interactive Shaders & 3D' },
-        { name: 'Framer Motion', highlight: false, note: 'Spring Physics & Choreography' },
-        { name: 'Node.js', highlight: false, note: 'Event-driven Services' },
-        { name: 'Flutter & Dart', highlight: false, note: 'Cross-Platform Mobile (Atlal)' }
-      ]
-    },
-    {
-      id: 'infra',
-      title: 'Quant Systems, Data & Infra',
-      subtitle: 'Algorithmic trading risk controls, IPC, databases & containerization',
-      skills: [
-        { name: 'MQL5 / MetaTrader 5', highlight: true, note: 'Algorithmic Execution Engine' },
-        { name: 'ZeroMQ TCP IPC', highlight: true, note: '<0.1ms Inter-Process Bus' },
-        { name: 'Quant Risk Controls', highlight: true, note: 'Hard 1% Caps & Circuit Breakers' },
-        { name: 'PostgreSQL & SQL', highlight: true, note: 'Relational Schemas & Queries' },
-        { name: 'Docker', highlight: false, note: 'Containerization & Environments' },
-        { name: 'Git & GitHub', highlight: true, note: 'Version Control & Workflows' },
-        { name: 'XML / C14N', highlight: false, note: 'Tunisian TEIF Invoice Standard' },
-        { name: 'Linux / Bash', highlight: false, note: 'Automation Scripts & CLI' },
-        { name: 'MapLibre GL', highlight: false, note: 'Vector Geospatial Mapping' }
-      ]
-    }
-  ];
-
   const filteredCategories = activeTab === 'all' 
-    ? stackCategories 
-    : stackCategories.filter(c => c.id === activeTab);
+    ? STACK_CATEGORIES 
+    : STACK_CATEGORIES.filter(c => c.id === activeTab);
 
   return (
     <section 

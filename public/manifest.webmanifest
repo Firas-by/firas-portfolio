@@ -1,0 +1,20 @@
+{
+  "name": "Firas Ben Yacoub — Applied AI & Automation Developer",
+  "short_name": "Firas Portfolio",
+  "description": "Portfolio of Firas Ben Yacoub — Applied AI & Automation Developer, PFE Candidate at ISET Sidi Bouzid.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0f12",
+  "theme_color": "#0e0f12",
+  "categories": ["portfolio", "developer", "technology"],
+  "icons": [
+    {
+      "src": "/avatar.jpg",
+      "sizes": "256x256",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

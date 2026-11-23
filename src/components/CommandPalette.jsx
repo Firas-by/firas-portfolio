@@ -10,20 +10,20 @@ export default function CommandPalette({ isDark, setIsDark }) {
   const inputRef = useRef(null);
   const bottomRef = useRef(null);
 
-  // Global Keyboard Trigger (⌘K / Ctrl+K)
+  // Global Keyboard Trigger (⌘K / Ctrl+K) - registered once on mount
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
         setOpen(prev => !prev);
       }
-      if (e.key === 'Escape' && open) {
+      if (e.key === 'Escape') {
         setOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [open]);
+  }, []);
 
   useEffect(() => {
     if (open) {

@@ -9,6 +9,18 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src')
     }
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-framework': ['react', 'react-dom'],
+          'vendor-motion': ['framer-motion', 'motion'],
+          'vendor-gsap': ['gsap'],
+          'vendor-icons': ['lucide-react']
+        }
+      }
+    }
+  },
   server: {
     port: 3000,
     open: false

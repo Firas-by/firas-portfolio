@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
 
@@ -13,15 +13,19 @@ export default function DecryptedText({
 }) {
   const [displayText, setDisplayText] = useState(text);
   const [isAnimating, setIsAnimating] = useState(false);
+  const intervalRef = useRef(null);
 
+  // ponytail: ensure interval is tracked in ref and cleaned up on unmount to prevent leaks
   const triggerAnimation = () => {
     if (isAnimating) return;
     setIsAnimating(true);
 
+    if (intervalRef.current) clearInterval(intervalRef.current);
+
     let iteration = 0;
     const length = text.length;
 
-    const interval = setInterval(() => {
+    intervalRef.current = setInterval(() => {
       setDisplayText(() => {
         return text
           .split('')
@@ -46,7 +50,7 @@ export default function DecryptedText({
       iteration += 1;
 
       if (iteration > maxIterations) {
-        clearInterval(interval);
+        if (intervalRef.current) clearInterval(intervalRef.current);
         setDisplayText(text);
         setIsAnimating(false);
       }
@@ -57,6 +61,9 @@ export default function DecryptedText({
     if (animateOn === 'mount') {
       triggerAnimation();
     }
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
   }, [text]);
 
   return (

@@ -216,11 +216,17 @@ export default function PortraitJourney() {
         <div ref={cardRef} className="portrait-card rounded-2xl">
           {/* Front Face: Grayscale Editorial Portrait (starts in Hero) */}
           <div className="portrait-face portrait-face-front bg-[#e0ded6] dark:bg-[#1a1b22]">
-            <img 
-              src="/firas.jpg" 
-              alt="Firas Ben Yacoub" 
-              className="w-full h-full object-cover object-[center_20%] filter contrast-[1.08] grayscale" 
-            />
+            <picture>
+              <source srcSet="/firas.webp" type="image/webp" />
+              <img 
+                src="/firas.jpg" 
+                alt="Interactive portrait of Firas Ben Yacoub" 
+                width="280"
+                height="336"
+                decoding="async"
+                className="w-full h-full object-cover object-[center_20%] filter contrast-[1.08] grayscale" 
+              />
+            </picture>
             {/* Dynamic Specular Sheen during flight */}
             <div 
               ref={glintFrontRef}
@@ -230,11 +236,17 @@ export default function PortraitJourney() {
 
           {/* Back Face: Vibrant Color Portrait with Credentials Badge (lands in Bio) */}
           <div className="portrait-face portrait-face-back bg-[#e0ded6] dark:bg-[#1a1b22]">
-            <img 
-              src="/firas.jpg" 
-              alt="Firas Ben Yacoub" 
-              className="w-full h-full object-cover object-[center_20%] filter contrast-[1.05] brightness-[0.98]" 
-            />
+            <picture>
+              <source srcSet="/firas.webp" type="image/webp" />
+              <img 
+                src="/firas.jpg" 
+                alt="Interactive portrait of Firas Ben Yacoub" 
+                width="280"
+                height="336"
+                decoding="async"
+                className="w-full h-full object-cover object-[center_20%] filter contrast-[1.05] brightness-[0.98]" 
+              />
+            </picture>
             {/* Gradient Scrim for Legibility */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
 

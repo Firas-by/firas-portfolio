@@ -1,0 +1,14 @@
+# Robots.txt for Firas Ben Yacoub Developer Portfolio
+# https://firas-portfolio.firasby2002.workers.dev & https://firas.is-a.dev
+
+User-agent: *
+Allow: /
+Allow: /sitemap.xml
+Allow: /Firas_Ben_Yacoub_Resume.pdf
+Allow: /avatar.jpg
+Allow: /firas.jpg
+Allow: /og-image.png
+
+# Sitemaps
+Sitemap: https://firas-portfolio.firasby2002.workers.dev/sitemap.xml
+Sitemap: https://firas.is-a.dev/sitemap.xml

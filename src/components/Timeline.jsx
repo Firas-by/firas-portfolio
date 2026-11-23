@@ -1,62 +1,63 @@
 import React, { useRef } from 'react';
 import { useInView } from 'framer-motion';
 
+// ponytail: hoisted static milestones outside component to prevent repeated allocations
+const MILESTONES = [
+  {
+    stepClass: 'journey-step-1 journey-now',
+    badge: 'Internship',
+    period: '2024 – 2025',
+    title: 'Web & AI Development',
+    subtitle: 'Intern',
+    place: 'Olumya Technologie',
+    placeSub: 'Internal Automation & Web Tools',
+    description: 'Contributed to internal web platforms and automated data workflows. Engineered script pipelines to eliminate repetitive operational tasks and integrated LLM API endpoints.'
+  },
+  {
+    stepClass: 'journey-step-2',
+    badge: 'Ongoing',
+    period: '2023 – Present',
+    title: 'Freelance Web &',
+    subtitle: 'Automation Developer',
+    place: 'Independent Clients',
+    placeSub: 'Lamset Anaga & Atelier Rana',
+    description: 'Engineered production web applications for boutique and luxury clients. Built custom responsive catalogs, fluid scroll interactions, and optimized mobile asset delivery.'
+  },
+  {
+    stepClass: 'journey-step-3',
+    badge: 'Contractor',
+    period: '06/2023 – Present',
+    title: 'AI Code & Reasoning',
+    subtitle: 'Evaluator',
+    place: 'OneForma by Centific',
+    placeSub: 'Remote',
+    description: 'Audited and benchmarked 2,000+ LLM reasoning chains and multi-turn code generations across Python and JavaScript against strict quality and comprehension standards.'
+  },
+  {
+    stepClass: 'journey-step-4',
+    badge: 'Hackathon',
+    period: 'November 2026',
+    title: '1st Place Winner',
+    subtitle: 'Project Atlal (Tourath)',
+    place: 'National Hackathon',
+    placeSub: 'Sidi Bouzid',
+    description: 'Won 1st place building an AI-guided 3D monument viewer and RAG historical exploration companion for Tunisia\'s archaeological sites with Flutter and MapLibre GL.'
+  },
+  {
+    stepClass: 'journey-step-5',
+    badge: 'PFE Candidate',
+    period: '2024 – Expected 2027',
+    title: 'Licence Appliquée en',
+    subtitle: "Technologies de l'Info",
+    place: 'ISET Sidi Bouzid',
+    placeSub: 'Tunisia',
+    description: 'Final-year capstone student focusing on applied AI systems, deterministic web architecture, and workflow automations. Seeking End-of-Studies (PFE) internship.'
+  }
+];
+
 export default function Timeline() {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
-
-  const milestones = [
-    {
-      stepClass: 'journey-step-1 journey-now',
-      badge: 'Internship',
-      period: '2024 – 2025',
-      title: 'Web & AI Development',
-      subtitle: 'Intern',
-      place: 'Olumya Technologie',
-      placeSub: 'Internal Automation & Web Tools',
-      description: 'Contributed to internal web platforms and automated data workflows. Engineered script pipelines to eliminate repetitive operational tasks and integrated LLM API endpoints.'
-    },
-    {
-      stepClass: 'journey-step-2',
-      badge: 'Ongoing',
-      period: '2023 – Present',
-      title: 'Freelance Web &',
-      subtitle: 'Automation Developer',
-      place: 'Independent Clients',
-      placeSub: 'Lamset Anaga & Atelier Rana',
-      description: 'Engineered production web applications for boutique and luxury clients. Built custom responsive catalogs, fluid scroll interactions, and optimized mobile asset delivery.'
-    },
-    {
-      stepClass: 'journey-step-3',
-      badge: 'Contractor',
-      period: '06/2023 – Present',
-      title: 'AI Code & Reasoning',
-      subtitle: 'Evaluator',
-      place: 'OneForma by Centific',
-      placeSub: 'Remote',
-      description: 'Audited and benchmarked 2,000+ LLM reasoning chains and multi-turn code generations across Python and JavaScript against strict quality and comprehension standards.'
-    },
-    {
-      stepClass: 'journey-step-4',
-      badge: 'Hackathon',
-      period: 'November 2026',
-      title: '1st Place Winner',
-      subtitle: 'Project Atlal (Tourath)',
-      place: 'National Hackathon',
-      placeSub: 'Sidi Bouzid',
-      description: 'Won 1st place building an AI-guided 3D monument viewer and RAG historical exploration companion for Tunisia\'s archaeological sites with Flutter and MapLibre GL.'
-    },
-    {
-      stepClass: 'journey-step-5',
-      badge: 'PFE Candidate',
-      period: '2024 – Expected 2027',
-      title: 'Licence Appliquée en',
-      subtitle: "Technologies de l'Info",
-      place: 'ISET Sidi Bouzid',
-      placeSub: 'Tunisia',
-      description: 'Final-year capstone student focusing on applied AI systems, deterministic web architecture, and workflow automations. Seeking End-of-Studies (PFE) internship.'
-    }
-  ];
 
   return (
     <section 
@@ -107,7 +108,7 @@ export default function Timeline() {
           </svg>
 
           {/* 5 Milestone Stops */}
-          {milestones.map((m, idx) => (
+          {MILESTONES.map((m, idx) => (
             <article 
               key={idx} 
               className={`journey-stop ${m.stepClass} group`}

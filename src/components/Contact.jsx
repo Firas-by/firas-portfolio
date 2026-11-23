@@ -9,7 +9,15 @@ export default function Contact() {
     e.preventDefault();
     setSubmitted(true);
     setTimeout(() => {
-      window.location.href = `mailto:firasbenyacoub@gmail.com?subject=Project Inquiry from ${formData.name}&body=${encodeURIComponent(formData.message + '\n\nFrom: ' + formData.name + ' (' + formData.email + ')')}`;
+      // Sanitize inputs to prevent CRLF / email header injection in mailto handler
+      const sanitizedName = formData.name.replace(/[\r\n]/g, ' ').trim() || 'Website Visitor';
+      const sanitizedEmail = formData.email.replace(/[\r\n]/g, '').trim();
+      const sanitizedMessage = formData.message.trim();
+
+      const subject = encodeURIComponent(`Project Inquiry from ${sanitizedName}`);
+      const body = encodeURIComponent(`${sanitizedMessage}\n\n---\nSender: ${sanitizedName}\nEmail: ${sanitizedEmail}`);
+
+      window.location.href = `mailto:firasbenyacoub@gmail.com?subject=${subject}&body=${body}`;
     }, 1000);
   };
 
@@ -91,6 +99,7 @@ export default function Contact() {
                 <input
                   type="text"
                   required
+                  maxLength={100}
                   placeholder="What should I call you?"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -105,6 +114,7 @@ export default function Contact() {
                 <input
                   type="email"
                   required
+                  maxLength={150}
                   placeholder="you@company.com"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -119,6 +129,7 @@ export default function Contact() {
                 <textarea
                   required
                   rows={4}
+                  maxLength={2000}
                   placeholder="Tell me about the role, technical challenge, or timeline..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}

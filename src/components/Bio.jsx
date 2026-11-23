@@ -4,21 +4,29 @@ import { ArrowUpRight, FileText, Trophy, ShieldCheck, Cpu, Code2 } from 'lucide-
 
 export default function Bio() {
   const cardRef = useRef(null);
-  const [rotateX, setRotateX] = useState(0);
-  const [rotateY, setRotateY] = useState(0);
+  const glareRef = useRef(null);
 
+  // ponytail: Direct DOM transform avoids 60fps React state re-renders during mouse tracking
   const handleMouseMove = (e) => {
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
-    setRotateX(-y * 0.08);
-    setRotateY(x * 0.08);
+    const rx = -y * 0.08;
+    const ry = x * 0.08;
+    cardRef.current.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    if (glareRef.current) {
+      glareRef.current.style.transform = `translateX(${ry * 2}px) translateY(${rx * 2}px)`;
+    }
   };
 
   const handleMouseLeave = () => {
-    setRotateX(0);
-    setRotateY(0);
+    if (cardRef.current) {
+      cardRef.current.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    }
+    if (glareRef.current) {
+      glareRef.current.style.transform = 'translateX(0px) translateY(0px)';
+    }
   };
 
   return (
@@ -84,18 +92,24 @@ export default function Bio() {
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{
-              transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
               transition: 'transform 0.15s ease-out'
             }}
             className="bio-portrait relative group w-60 h-[20rem] sm:w-68 sm:h-[23rem] md:w-72 md:h-96 rounded-2xl overflow-hidden bg-[#e0ded6] dark:bg-[#1a1b22] border-2 border-black/10 dark:border-white/10 shadow-xl cursor-pointer"
           >
             {/* Real Photographic Portrait with 3D Parallax & Gradient Scrim */}
             <div className="absolute inset-0 select-none overflow-hidden">
-              <img 
-                src="/firas.jpg" 
-                alt="Firas Ben Yacoub" 
-                className="w-full h-full object-cover object-[center_20%] filter contrast-[1.05] brightness-[0.98] group-hover:scale-105 transition-transform duration-700 ease-out"
-              />
+              <picture>
+                <source srcSet="/firas.webp" type="image/webp" />
+                <img 
+                  src="/firas.jpg" 
+                  alt="Firas Ben Yacoub — Applied AI &amp; Full-Stack Developer" 
+                  width="288"
+                  height="384"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-[center_20%] filter contrast-[1.05] brightness-[0.98] group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+              </picture>
               
               {/* Bottom Gradient Scrim for Legibility */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
@@ -113,9 +127,7 @@ export default function Bio() {
 
             {/* Subtle Glare Highlight */}
             <div 
-              style={{
-                transform: `translateX(${rotateY * 2}px) translateY(${rotateX * 2}px)`,
-              }}
+              ref={glareRef}
               className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-60" 
             />
           </div>
