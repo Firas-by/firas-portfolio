@@ -7,7 +7,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#111111] text-[#f5f3ec] dark:bg-[#090a0d] dark:text-[#f0ede6] pt-20 pb-12 px-6 md:px-16 border-t border-black/10 dark:border-white/10">
+    <footer className="bg-[#111111] text-[#f5f3ec] dark:bg-[#090a0d] dark:text-[#f0ede6] pt-20 pb-28 md:pb-12 px-6 md:px-16 border-t border-black/10 dark:border-white/10">
       <div className="max-w-7xl mx-auto space-y-16">
         
         {/* Top Tier: Identity & Navigation Matrix */}
@@ -38,7 +38,7 @@ export default function Footer() {
                 href="https://github.com/Firas-by" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black active:scale-95 transition-all"
                 aria-label="GitHub Profile"
               >
                 <Github size={18} />
@@ -47,14 +47,14 @@ export default function Footer() {
                 href="https://linkedin.com/in/firas-ben-yacoub" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black active:scale-95 transition-all"
                 aria-label="LinkedIn Profile"
               >
                 <Linkedin size={18} />
               </a>
               <a 
                 href="mailto:firasbenyacoub@gmail.com" 
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black active:scale-95 transition-all"
                 aria-label="Email Contact"
               >
                 <Mail size={18} />

@@ -123,9 +123,15 @@ export default function AskAI() {
     const handleScroll = () => {
       setVisible(window.scrollY > 220);
     };
+    const handleOpenAskAI = () => setOpen(true);
+
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('open-ask-ai', handleOpenAskAI);
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('open-ask-ai', handleOpenAskAI);
+    };
   }, []);
 
   useEffect(() => {
@@ -168,9 +174,9 @@ export default function AskAI() {
 
   return (
     <>
-      {/* Floating Pill Trigger */}
+      {/* Floating Pill Trigger (Desktop only; on mobile, thumb dock provides the hero trigger) */}
       <div 
-        className={`fixed bottom-6 right-6 z-40 transition-all duration-300 ${
+        className={`fixed bottom-6 right-6 z-40 hidden md:block transition-all duration-300 ${
           visible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
@@ -185,12 +191,20 @@ export default function AskAI() {
         </button>
       </div>
 
-      {/* Slide-in Chat Drawer with Mobile Safe-Area & Visual Viewport Clamping */}
+      {/* Slide-in Chat Drawer / Mobile Bottom Sheet */}
       {open && (
-        <div 
-          className="fixed bottom-20 right-4 sm:right-6 z-50 w-96 max-w-[calc(100vw-2rem)] h-[min(520px,72dvh)] bg-[#f5f3ec] dark:bg-[#15161c] text-[#121212] dark:text-[#f0ede6] rounded-2xl border border-black/15 dark:border-white/15 shadow-2xl flex flex-col overflow-hidden animate-fadeIn"
-          style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
-        >
+        <>
+          {/* Mobile Backdrop Overlay */}
+          <div 
+            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs md:hidden animate-fadeIn"
+            onClick={() => setOpen(false)}
+            aria-hidden="true"
+          />
+
+          <div 
+            className="fixed inset-x-0 bottom-0 md:inset-x-auto md:bottom-20 md:right-6 z-50 w-full md:w-96 h-[85dvh] md:h-[min(520px,72dvh)] bg-[#f5f3ec] dark:bg-[#15161c] text-[#121212] dark:text-[#f0ede6] rounded-t-3xl md:rounded-2xl border-t md:border border-black/15 dark:border-white/15 shadow-2xl flex flex-col overflow-hidden animate-fadeIn"
+            style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 8px)' }}
+          >
           {/* Drawer Header */}
           <div className="p-4 bg-black text-white dark:bg-[#1c1d25] flex justify-between items-center shrink-0">
             <div className="flex items-center gap-2">
@@ -275,12 +289,12 @@ export default function AskAI() {
           </div>
 
           {/* Quick Prompt Suggestions */}
-          <div className="px-3 pb-2 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+          <div className="px-3 pb-2.5 flex gap-2 overflow-x-auto no-scrollbar shrink-0">
             {quickPrompts.map(qp => (
               <button
                 key={qp}
                 onClick={() => handleSend(qp)}
-                className="text-[10px] font-mono whitespace-nowrap px-2.5 py-1 rounded-full bg-[#dfdbd1] dark:bg-[#20222a] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+                className="text-[10px] font-mono whitespace-nowrap px-3 py-1.5 min-h-[32px] rounded-full bg-[#dfdbd1] dark:bg-[#20222a] active:scale-95 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all"
               >
                 {qp}
               </button>
@@ -309,6 +323,7 @@ export default function AskAI() {
             </button>
           </form>
         </div>
+        </>
       )}
     </>
   );

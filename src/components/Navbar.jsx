@@ -30,13 +30,11 @@ export default function Navbar({ isDark, setIsDark }) {
 
   // Close with Falling Letters Gravitational Physics Animation
   const handleCloseMenu = (targetHash) => {
-    console.log("=== handleCloseMenu CALLED ===", { isClosing, targetHash });
     if (isClosing) return;
     setIsClosing(true);
 
     const dialog = modalRef.current;
     const pill = pillRef.current;
-    console.log("dialog:", dialog, "pill:", pill);
     if (!dialog) {
       setMenuOpen(false);
       setIsClosing(false);
@@ -47,7 +45,6 @@ export default function Navbar({ isDark, setIsDark }) {
     const pieces = Array.from(dialog.querySelectorAll(".nav-menu-piece"));
     const dialogRect = dialog.getBoundingClientRect();
     const pillRect = pill ? pill.getBoundingClientRect() : null;
-    console.log("Found pieces:", pieces.length, "dialogRect:", dialogRect);
 
     // Calculate vertical fall distance for each piece to drop past dialog bottom
     const fallDistances = pieces.map(p => {
@@ -55,11 +52,8 @@ export default function Navbar({ isDark, setIsDark }) {
       return dialogRect.bottom - rect.top + 80;
     });
 
-    console.log("First fall distance:", fallDistances[0]);
-
     const tl = gsap.timeline({
       onComplete: () => {
-        console.log("=== TIMELINE ON COMPLETE ===");
         setMenuOpen(false);
         setIsClosing(false);
         if (targetHash) {

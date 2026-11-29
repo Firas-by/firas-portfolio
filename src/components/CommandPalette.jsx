@@ -10,7 +10,7 @@ export default function CommandPalette({ isDark, setIsDark }) {
   const inputRef = useRef(null);
   const bottomRef = useRef(null);
 
-  // Global Keyboard Trigger (⌘K / Ctrl+K) - registered once on mount
+  // Global Keyboard Trigger (⌘K / Ctrl+K) & Custom DOM Event for Mobile Dock Trigger
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -21,8 +21,14 @@ export default function CommandPalette({ isDark, setIsDark }) {
         setOpen(false);
       }
     };
+    const handleOpenTerminal = () => setOpen(true);
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('open-terminal', handleOpenTerminal);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('open-terminal', handleOpenTerminal);
+    };
   }, []);
 
   useEffect(() => {
@@ -121,10 +127,13 @@ export default function CommandPalette({ isDark, setIsDark }) {
       {/* Terminal Command Modal */}
       {open && (
         <div 
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn"
           onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
         >
-          <div className="bg-[#15161c] text-[#e0ded6] rounded-2xl w-full max-w-2xl border border-white/15 shadow-2xl flex flex-col overflow-hidden max-h-[80vh] font-mono text-xs">
+          <div 
+            className="bg-[#15161c] text-[#e0ded6] rounded-t-3xl sm:rounded-2xl w-full max-w-2xl border-t sm:border border-white/15 shadow-2xl flex flex-col overflow-hidden max-h-[88dvh] sm:max-h-[80vh] font-mono text-xs"
+            style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+          >
             {/* Terminal Titlebar */}
             <div className="px-4 py-3 bg-[#0d0e12] border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -161,13 +170,13 @@ export default function CommandPalette({ isDark, setIsDark }) {
               <div ref={bottomRef} />
             </div>
 
-            {/* Quick Action Chips */}
-            <div className="px-4 py-2 bg-[#0e0f14] border-t border-white/5 flex gap-2 overflow-x-auto text-[10px]">
+            {/* Quick Action Chips (Touch-Optimized for Mobile Thumb Input) */}
+            <div className="px-4 py-2.5 bg-[#0e0f14] border-t border-white/5 flex gap-2 overflow-x-auto text-[10px] no-scrollbar">
               {['whoami', 'projects', 'resume', 'skills', 'traidify', 'architecture', 'theme', 'help'].map(c => (
                 <button
                   key={c}
                   onClick={() => runCommand(c)}
-                  className="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-white/70 hover:text-white transition-colors shrink-0"
+                  className="px-3 py-1.5 min-h-[34px] rounded-lg bg-white/5 hover:bg-white/15 active:scale-95 text-white/80 hover:text-white transition-all shrink-0 font-mono font-medium flex items-center"
                 >
                   {c}
                 </button>

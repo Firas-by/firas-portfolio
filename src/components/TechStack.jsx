@@ -93,7 +93,7 @@ export default function TechStack() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3.5 py-1.5 rounded-full transition-all duration-200 ${
+                className={`px-3.5 py-1.5 min-h-[38px] flex items-center justify-center rounded-full active:scale-95 transition-all duration-200 ${
                   activeTab === tab.id
                     ? 'bg-black text-white dark:bg-white dark:text-black font-bold shadow-md scale-105'
                     : 'bg-[#dfdbd1] dark:bg-[#1f2029] text-[#555] dark:text-[#aaa] hover:text-black dark:hover:text-white'

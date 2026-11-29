@@ -46,7 +46,7 @@ export default function Contact() {
           <div className="space-y-4 pt-6 border-t border-black/10 dark:border-white/10 font-mono text-xs">
             <a 
               href="mailto:firasbenyacoub@gmail.com" 
-              className="flex items-center gap-3 p-3.5 rounded-xl bg-[#ece8df] dark:bg-[#15161c] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+              className="flex items-center gap-3 p-3.5 min-h-[48px] rounded-xl bg-[#ece8df] dark:bg-[#15161c] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black active:scale-[0.98] transition-all"
             >
               <Mail size={16} />
               <span className="font-bold">firasbenyacoub@gmail.com</span>
@@ -55,7 +55,7 @@ export default function Contact() {
 
             <a 
               href="tel:+21699995260" 
-              className="flex items-center gap-3 p-3.5 rounded-xl bg-[#ece8df] dark:bg-[#15161c] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+              className="flex items-center gap-3 p-3.5 min-h-[48px] rounded-xl bg-[#ece8df] dark:bg-[#15161c] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black active:scale-[0.98] transition-all"
             >
               <Phone size={16} />
               <span className="font-bold">+216 99 995 260</span>
@@ -66,7 +66,7 @@ export default function Contact() {
               href="/Firas_Ben_Yacoub_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 p-3.5 rounded-xl bg-[#ece8df] dark:bg-[#15161c] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+              className="flex items-center gap-3 p-3.5 min-h-[48px] rounded-xl bg-[#ece8df] dark:bg-[#15161c] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black active:scale-[0.98] transition-all"
             >
               <FileText size={16} />
               <span className="font-bold">Curriculum Vitae (PDF)</span>

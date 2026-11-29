@@ -63,7 +63,7 @@ function FolderCard({ project, onOpenModal }) {
           : 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)',
         transition: hovered ? 'transform 0.1s ease-out' : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)'
       }}
-      className="folder-container group cursor-pointer relative h-[380px] flex flex-col justify-end rounded-2xl select-none"
+      className="folder-container group cursor-pointer relative h-[380px] flex flex-col justify-end rounded-2xl select-none active:scale-[0.98]"
     >
       {/* Folder Tab at Top Left */}
       <div 
@@ -340,14 +340,15 @@ export default function ProjectFolders() {
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#f5f3ec] dark:bg-[#15161c] text-[#121212] dark:text-[#f0ede6] rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[88vh] sm:max-h-[85vh] overflow-y-auto overscroll-contain border border-black/15 dark:border-white/15 p-6 sm:p-8 md:p-10 shadow-2xl relative flex flex-col"
+            className="bg-[#f5f3ec] dark:bg-[#15161c] text-[#121212] dark:text-[#f0ede6] rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[88dvh] sm:max-h-[85vh] overflow-y-auto overscroll-contain border border-black/15 dark:border-white/15 p-6 sm:p-8 md:p-10 shadow-2xl relative flex flex-col"
+            style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 24px)' }}
           >
             <button 
               onClick={() => setActiveModal(null)}
               aria-label="Close project modal"
-              className="sticky top-0 self-end -mr-2 -mt-2 sm:absolute sm:top-6 sm:right-6 p-2 rounded-full border border-black/10 dark:border-white/10 bg-[#f5f3ec]/95 dark:bg-[#15161c]/95 backdrop-blur-md hover:bg-black/10 dark:hover:bg-white/10 transition-colors z-30"
+              className="sticky top-0 self-end -mr-2 -mt-2 sm:absolute sm:top-6 sm:right-6 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-black/10 dark:border-white/10 bg-[#f5f3ec]/95 dark:bg-[#15161c]/95 backdrop-blur-md hover:bg-black/10 dark:hover:bg-white/10 active:scale-90 transition-all z-30"
             >
-              <X size={18} />
+              <X size={20} />
             </button>
 
             <div className="flex items-center gap-2 font-mono text-xs text-[#888] mb-2 uppercase tracking-wider">

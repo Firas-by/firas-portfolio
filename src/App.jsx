@@ -10,6 +10,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import AskAI from './components/AskAI';
 import CommandPalette from './components/CommandPalette';
+import MobileBottomDock from './components/MobileBottomDock';
 import GlyphBackground from './components/ui/backgrounds-glyph';
 
 export default function App() {
@@ -83,6 +84,9 @@ export default function App() {
 
       {/* Developer Terminal Command Palette (⌘K) */}
       <CommandPalette isDark={isDark} setIsDark={setIsDark} />
+
+      {/* Floating Steven Hoober Thumb Zone Dock (Mobile Only) */}
+      <MobileBottomDock isDark={isDark} setIsDark={setIsDark} />
     </div>
   );
 }
